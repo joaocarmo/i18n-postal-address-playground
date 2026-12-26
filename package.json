@@ -5,7 +5,7 @@
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.31.0",
-  "homepage": "https://joaocarmo.github.io/i18n-postal-address-playground",
+  "homepage": "https://joaocarmo.com/i18n-postal-address-playground",
   "author": {
     "name": "joaocarmo",
     "url": "https://joaocarmo.com"

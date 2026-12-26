@@ -96,7 +96,7 @@ Use native elements. Style them; do not rebuild them.
 - Text and controls meet WCAG 2.2 AA contrast: 4.5:1 for text, 3:1 for borders and focus rings.
 - Every control has a visible label. Hidden fields use the `hidden` attribute, so assistive tech skips them too.
 - Focus is always visible: a `2px` `--accent` outline with a `2px` offset.
-- The result `<output>` has `aria-live="polite"`. Copy confirmation uses the same live region.
+- The result `<output>` has `aria-live="polite"`. Copy confirmation uses a `role="status"` element next to the buttons.
 - The page works with keyboard only and at 200% zoom.
 
 ## Copy

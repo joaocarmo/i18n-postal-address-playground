@@ -16,6 +16,7 @@ const fieldList = document.querySelector<HTMLDivElement>('#fields')!
 const layoutGroup = document.querySelector<HTMLFieldSetElement>('#layout')!
 const scriptGroup = document.querySelector<HTMLFieldSetElement>('#script')!
 const result = document.querySelector<HTMLOutputElement>('#result')!
+const status = document.querySelector<HTMLParagraphElement>('#status')!
 
 document.querySelector('#version')!.textContent = `v${__LIB_VERSION__}`
 
@@ -122,6 +123,8 @@ const syncFields = (
   }
 }
 
+let addressText = ''
+
 const render = () => {
   const data = new FormData(form)
   const settings = readSettings(data)
@@ -139,6 +142,7 @@ const render = () => {
       .setFormat(settings)
     syncFields(postalAddress, settings, data.has('showAll'))
     const text = postalAddress.toString()
+    addressText = text
     result.classList.remove('error')
     result.replaceChildren()
     if (text) {
@@ -150,6 +154,7 @@ const render = () => {
     }
   } catch (error) {
     if (!(error instanceof PostalAddressError)) throw error
+    addressText = ''
     result.classList.add('error')
     result.textContent = error.message
   }
@@ -182,10 +187,43 @@ form.addEventListener('input', (event) => {
   history.replaceState(null, '', `?${toSearch(new FormData(form))}`)
 })
 
-const params = new URLSearchParams(location.search)
-if (params.size) applySearch(params)
-// An unknown country in the link leaves the select empty.
-if (!countrySelect.value) countrySelect.value = 'US'
-if (!params.has('script')) setDefaultScript()
-syncCountryOptions()
-render()
+let statusTimer: number | undefined
+
+const notify = (message: string) => {
+  status.textContent = message
+  clearTimeout(statusTimer)
+  statusTimer = setTimeout(() => (status.textContent = ''), 2000)
+}
+
+const copy = async (text: string, done: string) => {
+  try {
+    await navigator.clipboard.writeText(text)
+    notify(done)
+  } catch {
+    notify('Copying failed. Select the text and copy it yourself.')
+  }
+}
+
+const start = (params: URLSearchParams) => {
+  if (params.size) applySearch(params)
+  // An unknown country in the link leaves the select empty.
+  if (!params.size || !countrySelect.value) countrySelect.value = 'US'
+  if (!params.has('script')) setDefaultScript()
+  syncCountryOptions()
+  render()
+}
+
+document.querySelector('#copy')!.addEventListener('click', () => {
+  if (addressText) copy(addressText, 'Copied')
+  else notify('There is no address to copy yet.')
+})
+document
+  .querySelector('#share')!
+  .addEventListener('click', () => copy(location.href, 'Link copied'))
+document.querySelector('#reset')!.addEventListener('click', () => {
+  form.reset()
+  history.replaceState(null, '', location.pathname)
+  start(new URLSearchParams())
+})
+
+start(new URLSearchParams(location.search))

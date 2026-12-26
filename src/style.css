@@ -158,6 +158,33 @@ select {
   color: var(--error);
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+#status {
+  min-height: 1.5rem;
+  margin-top: 0.5rem;
+}
+
 .page-footer {
   display: flex;
   flex-wrap: wrap;

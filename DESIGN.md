@@ -35,25 +35,38 @@ The result column stays visible while the user scrolls the form on wide screens 
 
 ## Visual style
 
+The page looks like the faceplate of a Y2K games console: cool metal panels, dark control bars and warm keys. The look is our own. It uses no logo, character, artwork or name from another brand.
+
 ### Colour
 
-Use CSS custom properties on `:root`. Support light and dark themes through `prefers-color-scheme`. Use no other colours.
+Use CSS custom properties on `:root`. Set each colour that changes between themes with `light-dark()`, and declare `color-scheme: light dark`, so the page follows the system theme and native controls match it. Use no other colours.
 
-| Token       | Light     | Dark      | Use                               |
-| ----------- | --------- | --------- | --------------------------------- |
-| `--bg`      | `#ffffff` | `#1b1f24` | Page background                   |
-| `--surface` | `#f4f6f8` | `#262b32` | Cards, inputs, result block       |
-| `--text`    | `#1b1f24` | `#e8eaed` | Body text                         |
-| `--muted`   | `#5b6470` | `#a0a8b3` | Hints, secondary labels           |
-| `--border`  | `#858e99` | `#737c88` | Input and card borders            |
-| `--accent`  | `#4338ca` | `#a5b4fc` | Links, focus ring, primary button |
-| `--error`   | `#b3261e` | `#f2b8b5` | Error messages                    |
+In the dark theme the chassis turns smoked indigo. The bars stay carbon, the keys stay gold, and gold takes over the focus ring.
 
-Every text pair in the table meets 4.5:1 on both `--bg` and `--surface`. Borders and the accent meet 3:1. Check the ratios again when you change a colour.
+| Token          | Light     | Dark      | Use                                                      |
+| -------------- | --------- | --------- | -------------------------------------------------------- |
+| `--chassis`    | `#8e9bc6` | `#2a2f45` | Page background between the plates                       |
+| `--plate`      | `#dce1ee` | `#363c57` | Panel surface for the form, the result and the use cases |
+| `--bar`        | `#b9c3e2` | `#444b6b` | Section label bars and the inset edge of fields          |
+| `--field`      | `#ffffff` | `#1b1e2c` | Inputs, the result and code blocks                       |
+| `--ink`        | `#1d2030` | `#e6e9f5` | Body text                                                |
+| `--ink-soft`   | `#414c86` | `#b4c0ea` | Links, hints, secondary labels                           |
+| `--edge`       | `#46518a` | `#8792c4` | Borders and the dark lower edge of plates and keys       |
+| `--edge-light` | `#f4f6fb` | `#5a6288` | The light upper edge of plates                           |
+| `--carbon`     | `#1d2030` | `#12141d` | Header and footer bars, secondary keys                   |
+| `--on-carbon`  | `#b4c6ee` | `#b4c6ee` | Text on `--carbon`                                       |
+| `--gold`       | `#f0b23e` | `#f0b23e` | The primary key and links on `--carbon`                  |
+| `--on-gold`    | `#1d2030` | `#1d2030` | Text on `--gold`                                         |
+| `--focus`      | `#1d2030` | `#f0b23e` | Focus ring and the checked state of radios and boxes     |
+| `--error`      | `#a3121f` | `#ff9aa0` | Error messages                                           |
+
+Warm colour marks action only: the primary key, the links on the bars and, in the dark theme, focus. Every text pair in use meets 4.5:1 in both themes. Borders and focus rings meet 3:1 against what they sit on. Check the ratios again when you change a colour.
 
 ### Typography
 
-- Body: the system font stack (`system-ui, sans-serif`), `1rem`, line height `1.5`.
+- Body: `Arial, Helvetica, sans-serif`, `1rem`, line height `1.5`.
+- Title: `Arial Black`, white, with a hard `3px` offset shadow in `--edge`.
+- Section headings and button text: bold, uppercase, `0.875rem`, letter spacing `0.05em`. Labels and legends are bold.
 - Code and the formatted address: `ui-monospace, monospace`.
 - Headings: 2 levels only on the page (`h1` for the title, `h2` for sections).
 - Sizes come from `rem`. Do not use `vmin`, `vmax` or `calc` with viewport units for text.
@@ -61,13 +74,16 @@ Every text pair in the table meets 4.5:1 on both `--bg` and `--surface`. Borders
 ### Spacing and shape
 
 - Spacing scale: `0.25rem`, `0.5rem`, `1rem`, `1.5rem`, `2rem`. Use no other values.
-- Border radius: `0.375rem` for inputs and buttons, `0.5rem` for cards.
-- Border width: `1px`.
+- Plates have sharp edges with `0.5rem` corners cut at 45°. Inputs and keys have a `2px` radius. Only radios are round.
+- Depth comes from hard bevels: a light upper edge and an `--edge` lower edge on plates, an inset edge on fields, and a `2px` hard shadow under keys. Use no blurred shadows.
+- Each `h2` is a `--bar` strip across the top of its plate.
+- The header and footer are `--carbon` bars with a faint dot pattern. A `2px` `--gold` line closes the header.
+- Border width: `1px`. Dividers inside a plate are dotted.
 - Maximum content width: `72rem`, centred.
 
 ### Motion
 
-Use no animation by default. Short transitions (at most `150ms`) are fine for hover and focus, inside `@media (prefers-reduced-motion: no-preference)`.
+Use no animation. A pressed key moves down `2px` and loses its shadow.
 
 ## Components
 
@@ -78,8 +94,8 @@ Use native elements. Style them; do not rebuild them.
 - **Address field:** a `<label>` linked to its `<input>` with `for` and `id`, plus the matching `autocomplete` token. Labels use plain words ("Postal code", not `postalCode`). The form lists the fields the format reads, in the order the address prints them.
 - **Show all fields:** a checkbox that reveals fields the country's format does not use. Hidden fields keep their values, because the library fills some attributes from related ones, such as `si` from `city`.
 - **Options:** radio groups for layout (Personal, Business) and script (Local, Latin), each in a `<fieldset>` with a `<legend>`. Show each group only for countries where it changes the output. A hidden group does not change the result. Choosing a country selects its default script. Transforms is a checkbox.
-- **Result:** an `<output>` element that holds the address as text with `white-space: pre-wrap`, styled like a label on `--surface`.
-- **Buttons:** `<button type="button">`. Copy is the primary button (`--accent` background, `--bg` text). Share link and Reset are secondary (border only).
+- **Result:** an `<output>` element that holds the address as text with `white-space: pre-wrap`, on `--field`, inset into its plate.
+- **Buttons:** `<button type="button">`, at least `2.75rem` tall. Copy is the primary key (`--gold` background, `--ink` text). Share link and Reset are secondary keys (`--carbon` background, white text, `--edge` border). Example buttons may be `2rem` tall.
 - **Developer section:** a `<details>` element, closed by default. It holds the `toArray()` JSON and a code snippet that reproduces the current result.
 - **Examples:** a `<fieldset>` with the legend "Load an example" and a row of small secondary buttons, one per sample (US, PT, JP, KR, NO business). Each button is named after its country. The sample people and companies are made up.
 
@@ -97,7 +113,7 @@ Use native elements. Style them; do not rebuild them.
 
 - Text and controls meet WCAG 2.2 AA contrast: 4.5:1 for text, 3:1 for borders and focus rings.
 - Every control has a visible label. Hidden fields use the `hidden` attribute, so assistive tech skips them too.
-- Focus is always visible: a `2px` `--accent` outline with a `2px` offset.
+- Focus is always visible: a `3px` `--focus` outline with a `2px` offset, and `--gold` on the header and footer bars.
 - The result `<output>` has `aria-live="polite"`. Copy confirmation uses a `role="status"` element next to the buttons.
 - The page works with keyboard only and at 200% zoom.
 

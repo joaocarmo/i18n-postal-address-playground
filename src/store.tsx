@@ -60,7 +60,7 @@ const startstate = {
   options: {
     country: 'US',
     output: 'string' as const,
-    type: 'default' as const,
+    type: 'personal' as const,
     useTransforms: true,
   },
 }

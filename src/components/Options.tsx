@@ -13,9 +13,6 @@ const countryOptions = Object.entries(countries).map(([label, value]) => ({
 
 const typeOptions = [
   { key: 'business', label: 'Business', value: 'business' },
-  { key: 'default', label: 'Default', value: 'default' },
-  { key: 'english', label: 'English', value: 'english' },
-  { key: 'french', label: 'French', value: 'french' },
   { key: 'personal', label: 'Personal', value: 'personal' },
 ]
 

@@ -10,6 +10,15 @@
       content="Format a postal address for any country, and try the i18n-postal-address library."
     />
     <link rel="apple-touch-icon" href="logo256.png" />
+    <script>
+      // Applies the saved theme before the first paint. src/theme.ts saves it.
+      try {
+        const theme = localStorage.getItem('theme')
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme
+        }
+      } catch {}
+    </script>
     <link rel="stylesheet" href="src/style.css" />
     <script type="importmap">
       {
@@ -37,6 +46,15 @@
         >
         <code>v%LIB_VERSION%</code>
       </p>
+      <fieldset id="theme" class="theme">
+        <legend>Theme</legend>
+        <label
+          ><input type="radio" name="theme" value="system" checked />
+          System</label
+        >
+        <label><input type="radio" name="theme" value="light" /> Light</label>
+        <label><input type="radio" name="theme" value="dark" /> Dark</label>
+      </fieldset>
     </header>
 
     <main class="page-main">

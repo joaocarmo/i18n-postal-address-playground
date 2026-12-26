@@ -8,6 +8,7 @@ import { exampleParams, examples } from './examples.ts'
 import { fieldNames, fields } from './fields.ts'
 import { regionName } from './region-name.ts'
 import { snippet } from './snippet.ts'
+import { applyTheme, parseTheme, savedTheme } from './theme.ts'
 import { applySearch, toSearch } from './url-state.ts'
 
 const form = element('#address-form', HTMLFormElement)
@@ -224,6 +225,17 @@ for (const example of examples) {
   })
   exampleList.append(button)
 }
+
+const themeGroup = element('#theme', HTMLFieldSetElement)
+const currentTheme = savedTheme()
+for (const input of themeGroup.querySelectorAll('input')) {
+  input.checked = input.value === currentTheme
+}
+themeGroup.addEventListener('change', (event) => {
+  if (event.target instanceof HTMLInputElement) {
+    applyTheme(parseTheme(event.target.value))
+  }
+})
 
 const linkParams = new URLSearchParams(location.search)
 start(linkParams.size ? linkParams : exampleParams(examples[0]))

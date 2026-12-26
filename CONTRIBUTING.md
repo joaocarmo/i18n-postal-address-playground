@@ -1,35 +1,49 @@
 # Contributing
 
-Set up the project as the [README](README.md#develop) describes. [DESIGN.md](DESIGN.md) holds the rules for how the page looks and behaves. This file holds the rules for code, tests and the build. If a change needs a new rule, add it to the right file in the same pull request.
+Set up the project as the [README](README.md#develop) describes. [DESIGN.md](DESIGN.md) holds the rules for how the page looks and behaves. This file holds the rules for code, tests and the build. If a change needs a new rule, add it to the right file in the same pull request. Prefer a lint rule to a written rule when a tool can check it.
+
+By contributing, you agree to license your work under the [MIT licence](LICENSE).
 
 ## Before you open a pull request
 
 Run these and fix what they report:
 
 ```sh
+pnpm format:check   # oxfmt; pnpm format fixes it
+pnpm lint           # oxlint with type-aware rules
 pnpm test
-pnpm build
-pnpm exec prettier --check .
+pnpm build          # type checks with tsc
 ```
 
-Write commit messages and pull request titles as [Conventional Commits](https://www.conventionalcommits.org/), such as `feat: add example addresses`. Pull requests are squash-merged, so the title becomes the commit on `main`. `main` accepts signed commits only.
+CI runs the same checks on every pull request.
+
+Write commit messages and pull request titles as [Conventional Commits](https://www.conventionalcommits.org/), such as `feat: add example addresses`. Use one of these types: `feat`, `fix`, `docs`, `test`, `refactor`, `build`, `ci`, `chore`. Pull requests are squash-merged, so the title becomes the commit on `main`.
+
+`main` accepts signed commits only. A pull request needs passing checks and an approval from a code owner.
 
 Code, comments and commit messages use American English. Prose in documents and on the page uses British English.
 
 ## Code
 
-- Use ES modules and browser APIs that every current browser supports.
-- `index.html` holds the static markup. `src/style.css` holds the styles. `src/main.ts` wires the page. Data and helpers live in their own modules: `fields.ts`, `examples.ts`, `snippet.ts`, `url-state.ts`, `element.ts`, `region-name.ts`.
-- Give each module 1 purpose and name it after that purpose. Do not create catch-all modules such as `utils.ts` or `helpers.ts`: they collect imports from everywhere and lead to import cycles. Imports flow one way, from `main.ts` to the modules, and no module imports `main.ts`.
+oxlint, oxfmt and the `strict` tsconfig enforce most of the code style. [`.oxlintrc.json`](.oxlintrc.json) lists the rules, such as no type assertions, no non-null assertions, `interface` for object shapes, no import cycles and no `innerHTML`. The rules below are the ones no tool checks.
+
+- Use ES modules and browser APIs that are [Baseline Widely available](https://web.dev/baseline).
+- Give each module 1 purpose and name it after that purpose. Do not create catch-all modules such as `utils.ts` or `helpers.ts`: they collect imports from everywhere and lead to import cycles. `src/main.ts` wires the page and imports the other modules. No module imports `main.ts`.
 - Keep the field list and labels in one data module, so markup and logic read from the same source.
+- Build the country list from the library's `addressFormats`, so the page offers every format the library has.
 - No CSS framework. No CSS-in-JS. Class names describe the role (`.result`, `.field`), not the look.
-- Use `interface` for object shapes. Use `type` only where an interface cannot express it, such as a union.
-- Narrow DOM values with `instanceof`, not with `as` casts.
-- Do not use the non-null assertion operator (`!`) outside tests. Check the value, or throw a clear error when the markup lacks an element.
-- Type caught errors as `unknown` and narrow them before use. Leave the binding out when the error is not used.
-- Import local modules with the `.ts` extension. tsc rewrites it to `.js` in the output.
-- Put values from the query string into controls through `value` and `checked` only, never through HTML.
+- Narrow values with type checks such as `instanceof` or `typeof`. When the markup lacks an element, throw a clear error.
 - Catch only the errors you expect, such as `PostalAddressError`, and throw any other error again.
+- Read the form with `FormData`. Disable a hidden option group, so its value stays out of the form data.
+- Update the URL with `history.replaceState`, so typing adds no history entries. Copy with `navigator.clipboard.writeText`.
+
+## HTML
+
+- Use HTML5 elements for what they mean. Prefer a native element to an ARIA role, such as `<fieldset>` and `<legend>` over `role="group"`.
+- Keep all content inside a landmark: `<header>`, `<main>` or `<footer>`.
+- Do not use `<address>` for the formatted address. It marks the contact details of the page or article.
+- `<output>` takes phrasing content only. Put the address text in it directly, not inside a block element.
+- Put the "needs JavaScript" message in a `<noscript>` element.
 
 ## Tests
 

@@ -1,6 +1,6 @@
 # Design
 
-This file sets the rules for the playground page. Follow it for every change to layout, style, copy or behaviour. If a change needs a new rule, add the rule here in the same pull request. Rules for code, tests and the build live in [CONTRIBUTING.md](CONTRIBUTING.md).
+This file sets the rules for the playground page. Follow it for every change to layout, style, copy or behaviour. If a change needs a new rule, add the rule here in the same pull request. Rules for code, markup, tests and the build live in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Purpose
 
@@ -73,11 +73,11 @@ Use no animation by default. Short transitions (at most `150ms`) are fine for ho
 
 Use native elements. Style them; do not rebuild them.
 
-- **Country select:** a `<select>`, built from `Object.keys(addressFormats)`. Country names come from `Intl.DisplayNames` in the browser's language, sorted by name. The address country drives the format; there is no second country control.
+- **Country select:** a `<select>` that lists every country the library has a format for. Country names come from `Intl.DisplayNames` in the browser's language, sorted by name. The address country drives the format; there is no second country control.
 - **Country name field:** a text field for the country line as printed. Choosing a country fills it with the English name, because international mail uses English or French. The user can change it.
 - **Address field:** a `<label>` linked to its `<input>` with `for` and `id`, plus the matching `autocomplete` token. Labels use plain words ("Postal code", not `postalCode`). The form lists the fields the format reads, in the order the address prints them.
 - **Show all fields:** a checkbox that reveals fields the country's format does not use. Hidden fields keep their values, because the library fills some attributes from related ones, such as `si` from `city`.
-- **Options:** radio groups for layout (Personal, Business) and script (Local, Latin), each in a `<fieldset>` with a `<legend>`. Show each group only for countries where it changes the output. A hidden group is also `disabled`, so its value stays out of the form data. Choosing a country selects its default script. Transforms is a checkbox.
+- **Options:** radio groups for layout (Personal, Business) and script (Local, Latin), each in a `<fieldset>` with a `<legend>`. Show each group only for countries where it changes the output. A hidden group does not change the result. Choosing a country selects its default script. Transforms is a checkbox.
 - **Result:** an `<output>` element that holds the address as text with `white-space: pre-wrap`, styled like a label on `--surface`.
 - **Buttons:** `<button type="button">`. Copy is the primary button (`--accent` background, `--bg` text). Share link and Reset are secondary (border only).
 - **Developer section:** a `<details>` element, closed by default. It holds the `toArray()` JSON and a code snippet that reproduces the current result.
@@ -85,20 +85,13 @@ Use native elements. Style them; do not rebuild them.
 
 ## Behaviour
 
-- On every `input` event: read `FormData`, format the address, update the result and the URL with `history.replaceState`. The query string holds only non-empty values.
+- On every change: format the address, then update the result and the URL. The URL holds only non-empty values. Typing adds no entries to the browser history.
 - On load: fill the form from the query string. With no query string, load the US example and leave the URL as it is. A country with no format in the link falls back to US.
-- Copy writes the plain-text result with `navigator.clipboard.writeText` and shows "Copied" for 2 seconds. When copying fails, the status line asks the user to copy the text by hand.
+- Copy puts the plain-text result on the clipboard and shows "Copied" for 2 seconds. When copying fails, the status line asks the user to copy the text by hand.
 - Share link copies the current URL the same way.
 - Reset clears the form and the query string. It loads no example.
-- When the library throws `PostalAddressError`, show its message in the result area in `--error`. The rest of the page keeps working.
-
-## Semantic HTML
-
-- Use HTML5 elements for what they mean. Prefer a native element to an ARIA role, such as `<fieldset>` and `<legend>` over `role="group"`.
-- Keep all content inside a landmark: `<header>`, `<main>` or `<footer>`.
-- Do not use `<address>` for the formatted address. It marks the contact details of the page or article.
-- `<output>` takes phrasing content only. Put the address text in it directly, not inside a block element.
-- Add a `<noscript>` message, because the page needs JavaScript.
+- When the library rejects the input, show its message in the result area in `--error`. The rest of the page keeps working.
+- Without JavaScript, the page shows a message that it needs JavaScript.
 
 ## Accessibility
 

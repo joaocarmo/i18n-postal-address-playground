@@ -23,7 +23,7 @@ A visitor who only wants a formatted address must reach a result without reading
 
 ## Layout
 
-The page has 1 column on narrow screens and 2 columns from `48rem` wide.
+The page has 1 column on narrow screens and 2 columns from `48rem` wide. The columns keep equal, fixed widths, so opening the developer section moves nothing. Long code lines scroll inside their block.
 
 1. **Header:** page title, a short description that says nothing is sent, library version, theme choice.
 2. **Form column:** examples, country, layout and script choices, address fields, then the "Show all fields" and transforms checkboxes.

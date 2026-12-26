@@ -9,7 +9,6 @@ import { fieldNames, fields } from './fields.ts'
 import { regionName } from './region-name.ts'
 import { snippet } from './snippet.ts'
 import { applySearch, toSearch } from './url-state.ts'
-import type { FieldName } from './fields.ts'
 
 const form = element('#address-form', HTMLFormElement)
 const countrySelect = element('#field-countryAlpha2', HTMLSelectElement)
@@ -29,10 +28,10 @@ const englishNames = new Intl.DisplayNames(['en'], { type: 'region' })
 
 const countries = Object.keys(addressFormats)
   .map((code) => ({ code, name: regionName(localNames, code) }))
-  .sort((a, b) => a.name.localeCompare(b.name))
+  .toSorted((a, b) => a.name.localeCompare(b.name))
 countrySelect.append(...countries.map((c) => new Option(c.name, c.code)))
 
-const rows = new Map(
+const rows = new Map<string, HTMLDivElement>(
   fieldNames.map((name) => {
     const { label, autocomplete } = fields[name]
     const row = document.createElement('div')
@@ -82,12 +81,18 @@ const onCountryChange = () => {
   )
 }
 
+const textValue = (data: FormData, name: string) => {
+  const value = data.get(name)
+  return typeof value === 'string' ? value : ''
+}
+
+const formatTypes: PostalAddressType.FormatTypes[] = ['business', 'personal']
+const formatScripts: PostalAddressType.FormatScripts[] = ['local', 'latin']
+
 const readSettings = (data: FormData) => ({
-  country: String(data.get('countryAlpha2')),
-  type: (data.get('type') ?? undefined) as
-    PostalAddressType.FormatTypes | undefined,
-  script: (data.get('script') ?? undefined) as
-    PostalAddressType.FormatScripts | undefined,
+  country: textValue(data, 'countryAlpha2'),
+  type: formatTypes.find((type) => type === data.get('type')),
+  script: formatScripts.find((script) => script === data.get('script')),
   useTransforms: data.has('transforms'),
 })
 
@@ -105,13 +110,13 @@ const syncFields = (
   lastLayout = layout
 
   const format = postalAddress.getFormat(settings) ?? []
-  const used = new Set(
+  const used = new Set<string>(
     format
       .flat()
       .map((part) => (typeof part === 'string' ? part : part.attribute)),
   )
   for (const name of used) {
-    const row = rows.get(name as FieldName)
+    const row = rows.get(name)
     if (row) fieldList.append(row)
   }
   for (const [name, row] of rows) {
@@ -126,7 +131,7 @@ const render = () => {
   const data = new FormData(form)
   const settings = readSettings(data)
   const address = Object.fromEntries(
-    fieldNames.map((name) => [name, String(data.get(name) ?? '')]),
+    fieldNames.map((name) => [name, textValue(data, name)]),
   )
   const postalAddress = new PostalAddress({
     formats: addressFormats,
@@ -193,11 +198,12 @@ const start = (params: URLSearchParams) => {
 }
 
 element('#copy', HTMLButtonElement).addEventListener('click', () => {
-  if (addressText) copy(addressText, 'Copied')
+  if (addressText) void copy(addressText, 'Copied')
   else notify('There is no address to copy yet.')
 })
-element('#share', HTMLButtonElement).addEventListener('click', () =>
-  copy(location.href, 'Link copied'),
+element('#share', HTMLButtonElement).addEventListener(
+  'click',
+  () => void copy(location.href, 'Link copied'),
 )
 element('#reset', HTMLButtonElement).addEventListener('click', () => {
   form.reset()

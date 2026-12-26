@@ -12,6 +12,7 @@
   --edge-light: light-dark(#f4f6fb, #5a6288);
   --carbon: light-dark(#1d2030, #12141d);
   --on-carbon: #b4c6ee;
+  --on-key: #ffffff;
   --gold: #f0b23e;
   --on-gold: #1d2030;
   --focus: light-dark(#1d2030, #f0b23e);
@@ -40,7 +41,7 @@ h2 {
 }
 
 h1 {
-  color: var(--field);
+  color: var(--on-key);
   font-family: 'Arial Black', Arial, sans-serif;
   font-size: 2rem;
   font-weight: 900;
@@ -278,7 +279,7 @@ button {
     inset 0 1px 0 rgb(255 255 255 / 0.25),
     0 2px 0 var(--edge);
   background: var(--carbon);
-  color: var(--field);
+  color: var(--on-key);
   font: inherit;
   font-size: 0.875rem;
   font-weight: 700;

@@ -99,7 +99,7 @@ Use native elements. Style them; do not rebuild them.
 - **Buttons:** `<button type="button">`, at least `2.75rem` tall. Copy is the primary key (`--gold` background, `--on-gold` text). Share link and Reset are secondary keys (`--carbon` background, `--on-key` text, `--edge` border). Example buttons may be `2rem` tall.
 - **Theme:** a `<fieldset>` with the legend "Theme" and 3 radios (System, Light, Dark) in the header, outside the address form, so the choice stays out of the URL.
 - **Developer section:** a `<details>` element, closed by default. It holds the `toArray()` JSON and a code snippet that reproduces the current result.
-- **Examples:** a `<fieldset>` with the legend "Load an example" and a row of small secondary buttons, one per sample (US, PT, JP, KR, NO business). Each button is named after its country. The sample people and companies are made up.
+- **Examples:** a `<fieldset>` with the legend "Load an example" and a row of small secondary buttons, one per sample (JP, NO business, PT, KR, US). Each button is named after its country, and the buttons are sorted by name. The sample people and companies are made up.
 
 ## Behaviour
 

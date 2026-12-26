@@ -3,24 +3,14 @@ import PostalAddress, {
   PostalAddressError,
 } from 'i18n-postal-address'
 import type { PostalAddressType } from 'i18n-postal-address'
+import { element } from './element'
 import { exampleParams, examples } from './examples'
 import { fieldNames, fields } from './fields'
+import { regionName } from './region-name'
 import { snippet } from './snippet'
-import { toSearch } from './url-state'
+import { applySearch, toSearch } from './url-state'
 import type { FieldName } from './fields'
 import './style.css'
-
-/** Returns the element for the selector, and throws when the markup lacks it. */
-const element = <T extends Element>(
-  selector: string,
-  type: { new (): T; prototype: T },
-): T => {
-  const found = document.querySelector(selector)
-  if (!(found instanceof type)) {
-    throw new Error(`Expected ${type.name} at ${selector}`)
-  }
-  return found
-}
 
 const form = element('#address-form', HTMLFormElement)
 const countrySelect = element('#field-countryAlpha2', HTMLSelectElement)
@@ -33,14 +23,6 @@ const snippetCode = element('#snippet', HTMLElement)
 const linesCode = element('#lines', HTMLElement)
 
 element('#version', HTMLElement).textContent = `v${__LIB_VERSION__}`
-
-const regionName = (names: Intl.DisplayNames, code: string) => {
-  try {
-    return names.of(code) ?? code
-  } catch {
-    return code
-  }
-}
 
 const localNames = new Intl.DisplayNames(navigator.languages, {
   type: 'region',
@@ -180,24 +162,6 @@ const render = () => {
   }
 }
 
-// Fills the form from a shared link. A value with no matching control is ignored.
-const applySearch = (params: URLSearchParams) => {
-  for (const element of form.elements) {
-    if (element instanceof HTMLSelectElement) {
-      element.value = params.get(element.name) ?? ''
-    } else if (element instanceof HTMLInputElement) {
-      const value = params.get(element.name)
-      if (element.type === 'checkbox') {
-        element.checked = value !== null
-      } else if (element.type === 'radio') {
-        if (value !== null) element.checked = element.value === value
-      } else {
-        element.value = value ?? ''
-      }
-    }
-  }
-}
-
 form.addEventListener('submit', (event) => event.preventDefault())
 form.addEventListener('input', (event) => {
   if (event.target === countrySelect) onCountryChange()
@@ -223,7 +187,7 @@ const copy = async (text: string, done: string) => {
 }
 
 const start = (params: URLSearchParams) => {
-  if (params.size) applySearch(params)
+  if (params.size) applySearch(form, params)
   // An unknown country in the link leaves the select empty.
   if (!params.size || !countrySelect.value) countrySelect.value = 'US'
   if (!params.has('script')) setDefaultScript()

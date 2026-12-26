@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "isolatedModules": true,
-    "lib": ["es2022", "dom", "dom.iterable"],
+    "lib": ["es2023", "dom", "dom.iterable"],
     "module": "es2022",
     "moduleResolution": "bundler",
     "outDir": "build/src",
@@ -10,7 +10,7 @@
     "rootDir": "src",
     "skipLibCheck": true,
     "strict": true,
-    "target": "es2022"
+    "target": "es2023"
   },
   "include": ["src"],
   "exclude": ["src/**/*.test.ts"]

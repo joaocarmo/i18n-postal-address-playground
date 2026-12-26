@@ -48,4 +48,6 @@ export const fields: Record<FieldName, Field> = {
   country: { label: 'Country name (as printed)', autocomplete: 'country-name' },
 }
 
-export const fieldNames = Object.keys(fields) as FieldName[]
+export const fieldNames = Object.keys(fields).filter(
+  (name): name is FieldName => Object.hasOwn(fields, name),
+)

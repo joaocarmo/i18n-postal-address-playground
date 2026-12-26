@@ -183,19 +183,17 @@ const render = () => {
 // Fills the form from a shared link. A value with no matching control is ignored.
 const applySearch = (params: URLSearchParams) => {
   for (const element of form.elements) {
-    if (
-      !(element instanceof HTMLInputElement) &&
-      !(element instanceof HTMLSelectElement)
-    )
-      continue
-    const value = params.get(element.name)
-    if (element.type === 'checkbox') {
-      ;(element as HTMLInputElement).checked = value !== null
-    } else if (element.type === 'radio') {
-      if (value !== null)
-        (element as HTMLInputElement).checked = element.value === value
-    } else {
-      element.value = value ?? ''
+    if (element instanceof HTMLSelectElement) {
+      element.value = params.get(element.name) ?? ''
+    } else if (element instanceof HTMLInputElement) {
+      const value = params.get(element.name)
+      if (element.type === 'checkbox') {
+        element.checked = value !== null
+      } else if (element.type === 'radio') {
+        if (value !== null) element.checked = element.value === value
+      } else {
+        element.value = value ?? ''
+      }
     }
   }
 }

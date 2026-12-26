@@ -123,6 +123,7 @@ Use native elements. Style them; do not rebuild them.
 - Keep the field list and labels in one data module, so markup and logic read from the same source.
 - No CSS framework. No CSS-in-JS. Class names describe the role (`.result`, `.field`), not the look.
 - Use `interface` for object shapes. Use `type` only where an interface cannot express it, such as a union.
+- Narrow DOM values with `instanceof`, not with `as` casts.
 - Do not use the non-null assertion operator (`!`) outside tests. Check the value, or throw a clear error when the markup lacks an element.
 - Type caught errors as `unknown` and narrow them before use. Leave the binding out when the error is not used.
 - Test pure helpers with `node:test` in `*.test.ts` files next to them. Node runs them as TypeScript, so they import with the `.ts` extension.

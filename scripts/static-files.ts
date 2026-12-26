@@ -14,7 +14,8 @@ export const copyStatic = async () => {
   await cp('public', outDir, { recursive: true })
   await cp('src/style.css', `${outDir}/src/style.css`)
 
-  const vendor = `${outDir}/vendor/i18n-postal-address`
+  // The version in the folder name keeps cached copies of an older release apart.
+  const vendor = `${outDir}/vendor/i18n-postal-address@${version}`
   await cp(libraryDist, vendor, {
     recursive: true,
     filter: (source) => !source.endsWith('.d.ts'),

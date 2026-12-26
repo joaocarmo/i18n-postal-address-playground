@@ -15,7 +15,7 @@
     "pretty:fix": "prettier --write .",
     "start": "node scripts/serve.ts",
     "build": "node scripts/build.ts",
-    "test": "node --test src/"
+    "test": "node --test src/ scripts/"
   },
   "dependencies": {
     "i18n-postal-address": "2.0.0"

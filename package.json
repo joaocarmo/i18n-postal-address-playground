@@ -12,7 +12,9 @@
   },
   "scripts": {
     "preinstall": "npx only-allow pnpm",
-    "pretty:fix": "prettier --write .",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "lint": "oxlint --deny-warnings",
     "start": "node scripts/serve.ts",
     "build": "node scripts/build.ts",
     "test": "node --test src/ scripts/"
@@ -21,7 +23,9 @@
     "i18n-postal-address": "2.0.0"
   },
   "devDependencies": {
-    "prettier": "^3.10.3",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
+    "oxlint-tsgolint": "7.1.2000",
     "typescript": "^7.1.2"
   }
 }

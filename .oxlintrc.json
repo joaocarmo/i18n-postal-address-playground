@@ -1,0 +1,41 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "import", "oxc"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
+  },
+  "options": { "typeAware": true },
+  "ignorePatterns": ["build/"],
+  "rules": {
+    "import/no-cycle": "error",
+    "import/extensions": ["error", "always", { "ignorePackages": true }],
+    "typescript/consistent-type-definitions": ["error", "interface"],
+    "typescript/consistent-type-assertions": [
+      "error",
+      { "assertionStyle": "never" }
+    ],
+    "typescript/no-non-null-assertion": "error",
+    "typescript/no-unnecessary-type-assertion": "error",
+    "unicorn/prefer-optional-catch-binding": "error",
+    "unicorn/filename-case": ["error", { "case": "kebabCase" }],
+    "no-restricted-properties": [
+      "error",
+      { "property": "innerHTML", "message": "Set text with textContent." },
+      { "property": "outerHTML", "message": "Set text with textContent." },
+      {
+        "property": "insertAdjacentHTML",
+        "message": "Build nodes with the DOM API."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["**/*.test.ts"],
+      "rules": {
+        "typescript/no-non-null-assertion": "off",
+        "typescript/consistent-type-assertions": "off"
+      }
+    }
+  ]
+}

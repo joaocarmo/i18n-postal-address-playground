@@ -161,7 +161,7 @@ const render = () => {
     } else {
       result.textContent = 'Fill in the fields to see the address.'
     }
-  } catch (error) {
+  } catch (error: unknown) {
     if (!(error instanceof PostalAddressError)) throw error
     addressText = ''
     snippetCode.textContent = ''

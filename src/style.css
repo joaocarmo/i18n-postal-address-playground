@@ -1,25 +1,18 @@
 :root {
-  --bg: #ffffff;
-  --surface: #f4f6f8;
-  --text: #1b1f24;
-  --muted: #5b6470;
-  --border: #858e99;
-  --accent: #4338ca;
-  --error: #b3261e;
+  --chassis: #8e9bc6;
+  --plate: #dce1ee;
+  --bar: #b9c3e2;
+  --field: #ffffff;
+  --ink: #1d2030;
+  --ink-soft: #414c86;
+  --edge: #46518a;
+  --edge-light: #f4f6fb;
+  --carbon: #1d2030;
+  --on-carbon: #b4c6ee;
+  --gold: #f0b23e;
+  --error: #a3121f;
 
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1b1f24;
-    --surface: #262b32;
-    --text: #e8eaed;
-    --muted: #a0a8b3;
-    --border: #737c88;
-    --accent: #a5b4fc;
-    --error: #f2b8b5;
-  }
+  color-scheme: light;
 }
 
 *,
@@ -30,9 +23,9 @@
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: system-ui, sans-serif;
+  background: var(--chassis);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 1rem;
   line-height: 1.5;
 }
@@ -44,11 +37,22 @@ h2 {
 }
 
 h1 {
+  color: var(--field);
+  font-family: 'Arial Black', Arial, sans-serif;
   font-size: 2rem;
+  font-weight: 900;
+  text-shadow: 3px 3px 0 var(--edge);
 }
 
+/* A section heading is the label bar across the top of its plate. */
 h2 {
-  font-size: 1.5rem;
+  margin: -1rem -1rem 1rem;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--edge);
+  background: var(--bar);
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 p {
@@ -56,7 +60,8 @@ p {
 }
 
 a {
-  color: var(--accent);
+  color: var(--ink-soft);
+  font-weight: 700;
 }
 
 code,
@@ -65,7 +70,7 @@ pre {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 3px solid var(--carbon);
   outline-offset: 2px;
 }
 
@@ -74,21 +79,79 @@ pre {
 }
 
 .muted {
-  color: var(--muted);
+  color: var(--ink-soft);
 }
 
 .page-header,
-.page-main,
 .page-footer {
+  /* Halftone dots, like a speaker grille. */
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 0.08) 1px, transparent 1px) 0 0 /
+      4px 4px,
+    var(--carbon);
+  color: var(--on-carbon);
+}
+
+.page-header a,
+.page-footer a {
+  color: var(--gold);
+}
+
+.page-header :focus-visible,
+.page-footer :focus-visible {
+  outline-color: var(--gold);
+}
+
+.page-header .muted {
+  color: var(--on-carbon);
+}
+
+.page-header > *,
+.page-footer > * {
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+.page-header {
+  padding: 1.5rem 1rem 1rem;
+  border-bottom: 2px solid var(--gold);
+}
+
+.page-header p {
+  max-width: 72rem;
+}
+
+.page-main {
   max-width: 72rem;
   margin: 0 auto;
   padding: 1.5rem 1rem;
 }
 
+/* A plate: a flat panel with a light top edge, a dark lower edge and cut corners. */
+.address-form,
+.result,
+.use-cases {
+  padding: 1rem;
+  border: 1px solid var(--edge);
+  border-top-color: var(--edge-light);
+  border-left-color: var(--edge-light);
+  background: var(--plate);
+  clip-path: polygon(
+    0.5rem 0,
+    calc(100% - 0.5rem) 0,
+    100% 0.5rem,
+    100% calc(100% - 0.5rem),
+    calc(100% - 0.5rem) 100%,
+    0.5rem 100%,
+    0 calc(100% - 0.5rem),
+    0 0.5rem
+  );
+}
+
 .workspace {
   display: grid;
-  gap: 2rem;
-  margin-bottom: 2rem;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
 }
 
 @media (min-width: 48rem) {
@@ -101,6 +164,11 @@ pre {
     position: sticky;
     top: 1rem;
   }
+}
+
+legend,
+label {
+  font-weight: 700;
 }
 
 .examples {
@@ -118,6 +186,7 @@ pre {
 }
 
 .examples button {
+  min-height: 2rem;
   padding: 0.25rem 0.5rem;
 }
 
@@ -130,11 +199,14 @@ pre {
 input[type='text'],
 select {
   width: 100%;
+  min-height: 2.75rem;
   padding: 0.5rem;
-  border: 1px solid var(--border);
-  border-radius: 0.375rem;
-  background: var(--surface);
-  color: var(--text);
+  border: 1px solid var(--edge);
+  border-radius: 2px;
+  /* Inset bevel: the field sits below the plate. */
+  box-shadow: inset 1px 1px 0 var(--bar);
+  background: var(--field);
+  color: var(--ink);
   font: inherit;
 }
 
@@ -144,12 +216,21 @@ select {
   gap: 1rem;
   margin: 0 0 1rem;
   padding: 0.5rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
+  border: 1px dotted var(--edge);
 }
 
 .choice legend {
   padding: 0 0.25rem;
+}
+
+.choice label,
+.checks label {
+  font-weight: 400;
+}
+
+input[type='radio'],
+input[type='checkbox'] {
+  accent-color: var(--carbon);
 }
 
 .checks {
@@ -161,15 +242,15 @@ select {
   display: block;
   min-height: 8rem;
   padding: 1.5rem;
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  background: var(--surface);
+  border: 1px solid var(--edge);
+  box-shadow: inset 2px 2px 0 var(--bar);
+  background: var(--field);
   font-family: ui-monospace, monospace;
   white-space: pre-wrap;
 }
 
 .result output.empty {
-  color: var(--muted);
+  color: var(--ink-soft);
   font-family: inherit;
 }
 
@@ -184,19 +265,36 @@ select {
   margin-top: 1rem;
 }
 
+/* Raised key: light top edge, hard lower shadow. */
 button {
+  min-height: 2.75rem;
   padding: 0.5rem 1rem;
-  border: 1px solid var(--accent);
-  border-radius: 0.375rem;
-  background: transparent;
-  color: var(--accent);
+  border: 1px solid var(--carbon);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 2px 0 var(--edge);
+  background: var(--carbon);
+  color: var(--field);
   font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   cursor: pointer;
 }
 
+button:active {
+  box-shadow: none;
+  transform: translateY(2px);
+}
+
 button.primary {
-  background: var(--accent);
-  color: var(--bg);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 2px 0 var(--carbon);
+  background: var(--gold);
+  color: var(--ink);
 }
 
 #status {
@@ -206,9 +304,12 @@ button.primary {
 
 .developer {
   margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px dotted var(--edge);
 }
 
 .developer summary {
+  font-weight: 700;
   cursor: pointer;
 }
 
@@ -216,12 +317,15 @@ button.primary {
   overflow-x: auto;
   margin: 0 0 1rem;
   padding: 1rem;
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  background: var(--surface);
+  border: 1px solid var(--edge);
+  background: var(--field);
 }
 
 .page-footer {
+  padding: 1.5rem 1rem;
+}
+
+.page-footer nav {
   display: flex;
   flex-wrap: wrap;
   gap: 1.5rem;

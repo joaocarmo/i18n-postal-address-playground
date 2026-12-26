@@ -78,6 +78,15 @@ pre {
   outline-offset: 2px;
 }
 
+/* A saved theme overrides the system one. light-dark() follows color-scheme. */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
 [hidden] {
   display: none !important;
 }
@@ -114,6 +123,28 @@ pre {
 .page-footer > * {
   max-width: 72rem;
   margin-inline: auto;
+}
+
+.theme {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.theme legend {
+  float: left;
+  padding: 0;
+}
+
+.theme label {
+  font-weight: 400;
+}
+
+.theme input {
+  accent-color: var(--gold);
 }
 
 .page-header {

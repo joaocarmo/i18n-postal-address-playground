@@ -25,7 +25,7 @@ pnpm test    # node:test checks
 pnpm build   # type check and build into build/
 ```
 
-The page is plain HTML and TypeScript with no bundler. tsc compiles the TypeScript to ES modules, and an import map loads the library in the browser. Refresh the page after a change. [DESIGN.md](DESIGN.md) holds the rules for layout, style, behaviour and the build.
+The page is plain HTML and TypeScript with no bundler. tsc compiles the TypeScript to ES modules, and an import map loads the library in the browser. Refresh the page after a change. [DESIGN.md](DESIGN.md) holds the rules for the page design. [CONTRIBUTING.md](CONTRIBUTING.md) holds the rules for code, tests and the build.
 
 <!-- References -->
 

@@ -1,6 +1,6 @@
 import type { FieldName } from './fields'
 
-type Example = {
+interface Example {
   label: string
   countryAlpha2: string
   type?: 'business'

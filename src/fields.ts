@@ -2,7 +2,10 @@ import type { PostalAddressType } from 'i18n-postal-address'
 
 export type FieldName = Exclude<PostalAddressType.AddressParts, 'countryAlpha2'>
 
-type Field = { label: string; autocomplete: string }
+interface Field {
+  label: string
+  autocomplete: string
+}
 
 // The country select sets countryAlpha2, so it has no text field here.
 // Order is the fallback order for fields the selected format does not use.

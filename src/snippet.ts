@@ -1,4 +1,4 @@
-type SnippetSettings = {
+interface SnippetSettings {
   country: string
   type?: string
   script?: string

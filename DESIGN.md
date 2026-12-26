@@ -39,24 +39,28 @@ The page looks like the faceplate of a Y2K games console: cool metal panels, dar
 
 ### Colour
 
-Use CSS custom properties on `:root`. The page has 1 light theme only, because the metal chassis has no dark counterpart. Use no other colours.
+Use CSS custom properties on `:root`. Set each colour that changes between themes with `light-dark()`, and declare `color-scheme: light dark`, so the page follows the system theme and native controls match it. Use no other colours.
 
-| Token          | Value     | Use                                                      |
-| -------------- | --------- | -------------------------------------------------------- |
-| `--chassis`    | `#8e9bc6` | Page background between the plates                       |
-| `--plate`      | `#dce1ee` | Panel surface for the form, the result and the use cases |
-| `--bar`        | `#b9c3e2` | Section label bars and the inset edge of fields          |
-| `--field`      | `#ffffff` | Inputs, the result and code blocks                       |
-| `--ink`        | `#1d2030` | Body text                                                |
-| `--ink-soft`   | `#414c86` | Links, hints, secondary labels                           |
-| `--edge`       | `#46518a` | Borders and the dark lower edge of plates and keys       |
-| `--edge-light` | `#f4f6fb` | The light upper edge of plates                           |
-| `--carbon`     | `#1d2030` | Header and footer bars, secondary keys, focus ring       |
-| `--on-carbon`  | `#b4c6ee` | Text on `--carbon`                                       |
-| `--gold`       | `#f0b23e` | The primary key, links and the focus ring on `--carbon`  |
-| `--error`      | `#a3121f` | Error messages                                           |
+In the dark theme the chassis turns smoked indigo. The bars stay carbon, the keys stay gold, and gold takes over the focus ring.
 
-Warm colour marks action only: the primary key and the links on the bars. Every text pair in use meets 4.5:1. Field borders and focus rings meet 3:1 against what they sit on. Check the ratios again when you change a colour.
+| Token          | Light     | Dark      | Use                                                      |
+| -------------- | --------- | --------- | -------------------------------------------------------- |
+| `--chassis`    | `#8e9bc6` | `#2a2f45` | Page background between the plates                       |
+| `--plate`      | `#dce1ee` | `#363c57` | Panel surface for the form, the result and the use cases |
+| `--bar`        | `#b9c3e2` | `#444b6b` | Section label bars and the inset edge of fields          |
+| `--field`      | `#ffffff` | `#1b1e2c` | Inputs, the result and code blocks                       |
+| `--ink`        | `#1d2030` | `#e6e9f5` | Body text                                                |
+| `--ink-soft`   | `#414c86` | `#b4c0ea` | Links, hints, secondary labels                           |
+| `--edge`       | `#46518a` | `#8792c4` | Borders and the dark lower edge of plates and keys       |
+| `--edge-light` | `#f4f6fb` | `#5a6288` | The light upper edge of plates                           |
+| `--carbon`     | `#1d2030` | `#12141d` | Header and footer bars, secondary keys                   |
+| `--on-carbon`  | `#b4c6ee` | `#b4c6ee` | Text on `--carbon`                                       |
+| `--gold`       | `#f0b23e` | `#f0b23e` | The primary key and links on `--carbon`                  |
+| `--on-gold`    | `#1d2030` | `#1d2030` | Text on `--gold`                                         |
+| `--focus`      | `#1d2030` | `#f0b23e` | Focus ring and the checked state of radios and boxes     |
+| `--error`      | `#a3121f` | `#ff9aa0` | Error messages                                           |
+
+Warm colour marks action only: the primary key, the links on the bars and, in the dark theme, focus. Every text pair in use meets 4.5:1 in both themes. Borders and focus rings meet 3:1 against what they sit on. Check the ratios again when you change a colour.
 
 ### Typography
 
@@ -91,7 +95,7 @@ Use native elements. Style them; do not rebuild them.
 - **Show all fields:** a checkbox that reveals fields the country's format does not use. Hidden fields keep their values, because the library fills some attributes from related ones, such as `si` from `city`.
 - **Options:** radio groups for layout (Personal, Business) and script (Local, Latin), each in a `<fieldset>` with a `<legend>`. Show each group only for countries where it changes the output. A hidden group does not change the result. Choosing a country selects its default script. Transforms is a checkbox.
 - **Result:** an `<output>` element that holds the address as text with `white-space: pre-wrap`, on `--field`, inset into its plate.
-- **Buttons:** `<button type="button">`, at least `2.75rem` tall. Copy is the primary key (`--gold` background, `--ink` text). Share link and Reset are secondary keys (`--carbon` background, white text). Example buttons may be `2rem` tall.
+- **Buttons:** `<button type="button">`, at least `2.75rem` tall. Copy is the primary key (`--gold` background, `--ink` text). Share link and Reset are secondary keys (`--carbon` background, white text, `--edge` border). Example buttons may be `2rem` tall.
 - **Developer section:** a `<details>` element, closed by default. It holds the `toArray()` JSON and a code snippet that reproduces the current result.
 - **Examples:** a `<fieldset>` with the legend "Load an example" and a row of small secondary buttons, one per sample (US, PT, JP, KR, NO business). Each button is named after its country. The sample people and companies are made up.
 
@@ -109,7 +113,7 @@ Use native elements. Style them; do not rebuild them.
 
 - Text and controls meet WCAG 2.2 AA contrast: 4.5:1 for text, 3:1 for borders and focus rings.
 - Every control has a visible label. Hidden fields use the `hidden` attribute, so assistive tech skips them too.
-- Focus is always visible: a `3px` `--carbon` outline with a `2px` offset, and `--gold` on the header and footer bars.
+- Focus is always visible: a `3px` `--focus` outline with a `2px` offset, and `--gold` on the header and footer bars.
 - The result `<output>` has `aria-live="polite"`. Copy confirmation uses a `role="status"` element next to the buttons.
 - The page works with keyboard only and at 200% zoom.
 

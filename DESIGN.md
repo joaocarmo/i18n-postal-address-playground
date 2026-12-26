@@ -25,10 +25,10 @@ A visitor who only wants a formatted address must reach a result without reading
 
 The page has 1 column on narrow screens and 2 columns from `48rem` wide.
 
-1. **Header:** page title, a one-line description, library version.
-2. **Form column:** country, address fields, options.
-3. **Result column:** formatted address, actions (Copy, Share link, Reset), then the developer section. On narrow screens it follows the form.
-4. **Use cases:** a short list below both columns.
+1. **Header:** page title, a short description that says nothing is sent, library version.
+2. **Form column:** examples, country, layout and script choices, address fields, then the "Show all fields" and transforms checkboxes.
+3. **Result column:** formatted address, actions (Copy, Share link, Reset), status line, then the developer section. On narrow screens it follows the form.
+4. **Use cases:** a short list below both columns, still inside `<main>`.
 5. **Footer:** links to npm, GitHub and the author.
 
 The result column stays visible while the user scrolls the form on wide screens (`position: sticky`).
@@ -74,22 +74,32 @@ Use no animation by default. Short transitions (at most `150ms`) are fine for ho
 Use native elements. Style them; do not rebuild them.
 
 - **Country select:** a `<select>`, built from `Object.keys(addressFormats)`. Country names come from `Intl.DisplayNames` in the browser's language, sorted by name. The address country drives the format; there is no second country control.
-- **Address field:** a `<label>` linked to its `<input>` with `for` and `id`, plus the matching `autocomplete` token. Labels use plain words ("Postal code", not `postalCode`).
-- **Show all fields:** a checkbox that reveals fields the country's format does not use.
-- **Options:** radio groups for layout (Personal, Business) and script (Local, Latin). Show each group only for countries where it changes the output. Transforms is a checkbox.
+- **Country name field:** a text field for the country line as printed. Choosing a country fills it with the English name, because international mail uses English or French. The user can change it.
+- **Address field:** a `<label>` linked to its `<input>` with `for` and `id`, plus the matching `autocomplete` token. Labels use plain words ("Postal code", not `postalCode`). The form lists the fields the format reads, in the order the address prints them.
+- **Show all fields:** a checkbox that reveals fields the country's format does not use. Hidden fields keep their values, because the library fills some attributes from related ones, such as `si` from `city`.
+- **Options:** radio groups for layout (Personal, Business) and script (Local, Latin), each in a `<fieldset>` with a `<legend>`. Show each group only for countries where it changes the output. A hidden group is also `disabled`, so its value stays out of the form data. Choosing a country selects its default script. Transforms is a checkbox.
 - **Result:** an `<output>` element that holds the address as text with `white-space: pre-wrap`, styled like a label on `--surface`.
 - **Buttons:** `<button type="button">`. Copy is the primary button (`--accent` background, `--bg` text). Share link and Reset are secondary (border only).
 - **Developer section:** a `<details>` element, closed by default. It holds the `toArray()` JSON and a code snippet that reproduces the current result.
-- **Examples:** a row of small secondary buttons, one per sample country (US, PT, JP, KR, NO business).
+- **Examples:** a `<fieldset>` with the legend "Load an example" and a row of small secondary buttons, one per sample (US, PT, JP, KR, NO business). Each button is named after its country. The sample people and companies are made up.
 
 ## Behaviour
 
-- On every `input` event: read `FormData`, format the address, update the result and the URL with `history.replaceState`.
-- On load: fill the form from the query string. With no query string, load the US example.
-- Copy writes the plain-text result with `navigator.clipboard.writeText` and shows "Copied" for 2 seconds.
+- On every `input` event: read `FormData`, format the address, update the result and the URL with `history.replaceState`. The query string holds only non-empty values.
+- On load: fill the form from the query string. With no query string, load the US example and leave the URL as it is. A country with no format in the link falls back to US.
+- Values from the query string go into controls through `value` and `checked` only, never through HTML.
+- Copy writes the plain-text result with `navigator.clipboard.writeText` and shows "Copied" for 2 seconds. When copying fails, the status line asks the user to copy the text by hand.
 - Share link copies the current URL the same way.
-- Reset clears the form and the query string.
-- When the library throws `PostalAddressError`, show its message in the result area in `--error`. The rest of the page keeps working.
+- Reset clears the form and the query string. It loads no example.
+- When the library throws `PostalAddressError`, show its message in the result area in `--error`. The rest of the page keeps working. Other errors are thrown again.
+
+## Semantic HTML
+
+- Use HTML5 elements for what they mean. Prefer a native element to an ARIA role, such as `<fieldset>` and `<legend>` over `role="group"`.
+- Keep all content inside a landmark: `<header>`, `<main>` or `<footer>`.
+- Do not use `<address>` for the formatted address. It marks the contact details of the page or article.
+- `<output>` takes phrasing content only. Put the address text in it directly, not inside a block element.
+- Add a `<noscript>` message, because the page needs JavaScript.
 
 ## Accessibility
 
@@ -108,6 +118,9 @@ Use native elements. Style them; do not rebuild them.
 
 ## Code
 
-- `index.html` holds the markup. `src/main.ts` holds the logic. `src/style.css` holds the styles.
-- No CSS framework. No CSS-in-JS. Class names describe the role (`.result`, `.field`), not the look.
+- Use ES modules and browser APIs that every current browser supports.
+- `index.html` holds the static markup. `src/style.css` holds the styles. `src/main.ts` wires the page. Data and pure helpers live in their own modules: `fields.ts`, `examples.ts`, `snippet.ts`, `url-state.ts`.
 - Keep the field list and labels in one data module, so markup and logic read from the same source.
+- No CSS framework. No CSS-in-JS. Class names describe the role (`.result`, `.field`), not the look.
+- Type caught errors as `unknown` and narrow them before use. Leave the binding out when the error is not used.
+- Test pure helpers with `node:test` in `*.test.ts` files next to them. Node runs them as TypeScript, so they import with the `.ts` extension.

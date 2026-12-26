@@ -213,7 +213,10 @@ element('#reset', HTMLButtonElement).addEventListener('click', () => {
 })
 
 const exampleList = element('.examples', HTMLFieldSetElement)
-for (const example of examples) {
+const sortedExamples = examples.toSorted((a, b) =>
+  a.label.localeCompare(b.label, 'en'),
+)
+for (const example of sortedExamples) {
   const button = document.createElement('button')
   button.type = 'button'
   button.textContent = example.label

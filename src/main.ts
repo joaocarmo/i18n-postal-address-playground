@@ -4,6 +4,7 @@ import PostalAddress, {
 } from 'i18n-postal-address'
 import type { PostalAddressType } from 'i18n-postal-address'
 import { fieldNames, fields } from './fields'
+import { toSearch } from './url-state'
 import type { FieldName } from './fields'
 import './style.css'
 
@@ -73,11 +74,14 @@ const syncCountryOptions = () => {
   const entry = addressFormats[countrySelect.value]
   toggleGroup(layoutGroup, Boolean(entry?.business))
   toggleGroup(scriptGroup, Boolean(entry?.local && entry?.latin))
-  setChoice('script', entry?.default ?? 'local')
 }
+
+const setDefaultScript = () =>
+  setChoice('script', addressFormats[countrySelect.value]?.default ?? 'local')
 
 const onCountryChange = () => {
   syncCountryOptions()
+  setDefaultScript()
   const countryInput = form.elements.namedItem('country') as HTMLInputElement
   countryInput.value = regionName(englishNames, countrySelect.value)
 }
@@ -151,12 +155,37 @@ const render = () => {
   }
 }
 
+// Fills the form from a shared link. A value with no matching control is ignored.
+const applySearch = (params: URLSearchParams) => {
+  for (const element of form.elements) {
+    if (
+      !(element instanceof HTMLInputElement) &&
+      !(element instanceof HTMLSelectElement)
+    )
+      continue
+    const value = params.get(element.name)
+    if (element.type === 'checkbox') {
+      ;(element as HTMLInputElement).checked = value !== null
+    } else if (element.type === 'radio') {
+      if (value !== null)
+        (element as HTMLInputElement).checked = element.value === value
+    } else {
+      element.value = value ?? ''
+    }
+  }
+}
+
 form.addEventListener('submit', (event) => event.preventDefault())
 form.addEventListener('input', (event) => {
   if (event.target === countrySelect) onCountryChange()
   render()
+  history.replaceState(null, '', `?${toSearch(new FormData(form))}`)
 })
 
-countrySelect.value = 'US'
+const params = new URLSearchParams(location.search)
+if (params.size) applySearch(params)
+// An unknown country in the link leaves the select empty.
+if (!countrySelect.value) countrySelect.value = 'US'
+if (!params.has('script')) setDefaultScript()
 syncCountryOptions()
 render()

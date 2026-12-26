@@ -1,4 +1,4 @@
-import type { FieldName } from './fields'
+import type { FieldName } from './fields.ts'
 
 interface Example {
   label: string

@@ -1,16 +1,16 @@
 {
   "compilerOptions": {
-    "allowImportingTsExtensions": true,
-    "esModuleInterop": true,
     "isolatedModules": true,
-    "lib": ["dom", "dom.iterable", "esnext"],
-    "module": "esnext",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "module": "es2022",
     "moduleResolution": "bundler",
-    "noEmit": true,
-    "resolveJsonModule": true,
+    "outDir": "build/src",
+    "removeComments": true,
+    "rewriteRelativeImportExtensions": true,
+    "rootDir": "src",
     "skipLibCheck": true,
     "strict": true,
-    "target": "esnext"
+    "target": "es2022"
   },
   "include": ["src"],
   "exclude": ["src/**/*.test.ts"]

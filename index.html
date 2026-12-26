@@ -2,14 +2,23 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
       content="Format a postal address for any country, and try the i18n-postal-address library."
     />
-    <link rel="apple-touch-icon" href="/logo256.png" />
+    <link rel="apple-touch-icon" href="logo256.png" />
+    <link rel="stylesheet" href="src/style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "i18n-postal-address": "./vendor/i18n-postal-address@%LIB_VERSION%/index.js"
+        }
+      }
+    </script>
+    <script type="module" src="src/main.js"></script>
     <title>i18n-postal-address playground</title>
   </head>
   <body>
@@ -26,7 +35,7 @@
         <a href="https://github.com/joaocarmo/i18n-postal-address"
           >i18n-postal-address</a
         >
-        <code id="version"></code>
+        <code>v%LIB_VERSION%</code>
       </p>
     </header>
 
@@ -143,7 +152,5 @@
       >
       <a href="https://joaocarmo.com">Made by @joaocarmo</a>
     </footer>
-
-    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

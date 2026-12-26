@@ -127,4 +127,13 @@ Use native elements. Style them; do not rebuild them.
 - Narrow DOM values with `instanceof`, not with `as` casts.
 - Do not use the non-null assertion operator (`!`) outside tests. Check the value, or throw a clear error when the markup lacks an element.
 - Type caught errors as `unknown` and narrow them before use. Leave the binding out when the error is not used.
-- Test pure helpers with `node:test` in `*.test.ts` files next to them. Node runs them as TypeScript, so they import with the `.ts` extension.
+- Test pure helpers with `node:test` in `*.test.ts` files next to them. Node runs them as TypeScript.
+- Import local modules with the `.ts` extension. tsc rewrites it to `.js` in the output.
+
+## Build
+
+- No bundler. tsc compiles `src/` to ES modules in `build/src`, and the browser loads them as they are.
+- The import map in `index.html` maps `i18n-postal-address` to the copy of the library in `build/vendor`. Add a new runtime dependency only if it ships ES modules that run in the browser, and map it the same way.
+- Keep every URL in `index.html` relative, so the page works at any base path.
+- The build adds a content hash to every file name in `build/src` and remaps the modules in the import map. The vendor folder name carries the library version. The host caches scripts for 4 hours and the page for 10 minutes, so without this a release could pair a new page with old scripts.
+- The build and dev scripts in `scripts/` use Node APIs only. Add no build tool for a task Node or tsc can do.

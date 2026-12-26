@@ -3,14 +3,13 @@ import PostalAddress, {
   PostalAddressError,
 } from 'i18n-postal-address'
 import type { PostalAddressType } from 'i18n-postal-address'
-import { element } from './element'
-import { exampleParams, examples } from './examples'
-import { fieldNames, fields } from './fields'
-import { regionName } from './region-name'
-import { snippet } from './snippet'
-import { applySearch, toSearch } from './url-state'
-import type { FieldName } from './fields'
-import './style.css'
+import { element } from './element.ts'
+import { exampleParams, examples } from './examples.ts'
+import { fieldNames, fields } from './fields.ts'
+import { regionName } from './region-name.ts'
+import { snippet } from './snippet.ts'
+import { applySearch, toSearch } from './url-state.ts'
+import type { FieldName } from './fields.ts'
 
 const form = element('#address-form', HTMLFormElement)
 const countrySelect = element('#field-countryAlpha2', HTMLSelectElement)
@@ -21,8 +20,6 @@ const result = element('#result', HTMLOutputElement)
 const status = element('#status', HTMLParagraphElement)
 const snippetCode = element('#snippet', HTMLElement)
 const linesCode = element('#lines', HTMLElement)
-
-element('#version', HTMLElement).textContent = `v${__LIB_VERSION__}`
 
 const localNames = new Intl.DisplayNames(navigator.languages, {
   type: 'region',

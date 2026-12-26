@@ -4,18 +4,146 @@
     <meta charset="utf-8" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="A playground to test the functionality of the i18n-postal-address library."
+      content="Format a postal address for any country, and try the i18n-postal-address library."
     />
     <link rel="apple-touch-icon" href="/logo256.png" />
-    <link rel="manifest" href="/manifest.json" />
     <title>i18n-postal-address playground</title>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this playground.</noscript>
-    <div id="root"></div>
-    <script type="module" src="/src/index.tsx"></script>
+    <noscript>This page needs JavaScript to format addresses.</noscript>
+    <header class="page-header">
+      <h1>Postal address formatter</h1>
+      <p>
+        Fill in an address and pick the destination country. The page formats it
+        the way that country's post expects. Everything runs in your browser.
+        Nothing is sent anywhere.
+      </p>
+      <p class="muted">
+        Built with
+        <a href="https://github.com/joaocarmo/i18n-postal-address"
+          >i18n-postal-address</a
+        >
+        <code id="version"></code>
+      </p>
+    </header>
+
+    <main class="page-main">
+      <div class="workspace">
+        <form id="address-form" class="address-form" autocomplete="on">
+          <h2>Address</h2>
+
+          <fieldset class="examples">
+            <legend>Load an example</legend>
+          </fieldset>
+
+          <div class="field">
+            <label for="field-countryAlpha2">Destination country</label>
+            <select
+              id="field-countryAlpha2"
+              name="countryAlpha2"
+              autocomplete="country"
+            ></select>
+          </div>
+
+          <fieldset id="layout" class="choice" hidden disabled>
+            <legend>Layout</legend>
+            <label
+              ><input type="radio" name="type" value="personal" checked />
+              Personal</label
+            >
+            <label
+              ><input type="radio" name="type" value="business" />
+              Business</label
+            >
+          </fieldset>
+
+          <fieldset id="script" class="choice" hidden disabled>
+            <legend>Script the address is written in</legend>
+            <label
+              ><input type="radio" name="script" value="local" checked />
+              Local</label
+            >
+            <label
+              ><input type="radio" name="script" value="latin" /> Latin</label
+            >
+          </fieldset>
+
+          <div id="fields"></div>
+
+          <div class="checks">
+            <label
+              ><input type="checkbox" name="showAll" /> Show all fields</label
+            >
+            <label
+              ><input type="checkbox" name="transforms" checked /> Apply the
+              country's capitalisation rules</label
+            >
+          </div>
+        </form>
+
+        <section class="result" aria-labelledby="result-heading">
+          <h2 id="result-heading">Result</h2>
+          <output id="result" form="address-form" aria-live="polite"></output>
+          <div class="actions">
+            <button type="button" id="copy" class="primary">Copy</button>
+            <button type="button" id="share">Share link</button>
+            <button type="button" id="reset">Reset</button>
+          </div>
+          <p id="status" class="muted" role="status"></p>
+
+          <details class="developer">
+            <summary>For developers</summary>
+            <p>This code prints the same address:</p>
+            <pre><code id="snippet"></code></pre>
+            <p>The lines from <code>toArray()</code>:</p>
+            <pre><code id="lines"></code></pre>
+          </details>
+        </section>
+      </div>
+
+      <section class="use-cases" aria-labelledby="use-cases-heading">
+        <h2 id="use-cases-heading">Use the library for</h2>
+        <ul>
+          <li>
+            <strong>Shipping labels and envelopes:</strong> print the address in
+            the order the destination's post reads it.
+          </li>
+          <li>
+            <strong>Checkout and sign-up forms:</strong> ask only for the fields
+            a country uses, in its order. This page does it with
+            <code>getFormat()</code>.
+          </li>
+          <li>
+            <strong>Invoices and business mail:</strong> put the company first
+            with the business layout, in countries such as Norway, Sweden and
+            the Netherlands.
+          </li>
+          <li>
+            <strong>Chinese, Japanese and Korean addresses:</strong> print the
+            local order, or the Latin order for an address in Latin letters.
+          </li>
+          <li>
+            <strong>Templates and emails:</strong> turn stored address fields
+            into lines with <code>toArray()</code> or text with
+            <code>toString()</code>.
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <a href="https://github.com/joaocarmo/i18n-postal-address-playground"
+        >Source on GitHub</a
+      >
+      <a href="https://www.npmjs.com/package/i18n-postal-address"
+        >Library on npm</a
+      >
+      <a href="https://joaocarmo.com">Made by @joaocarmo</a>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

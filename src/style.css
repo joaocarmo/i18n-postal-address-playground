@@ -102,6 +102,18 @@ address {
   }
 }
 
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.examples button {
+  padding: 0.25rem 0.5rem;
+}
+
 .field {
   display: grid;
   gap: 0.25rem;

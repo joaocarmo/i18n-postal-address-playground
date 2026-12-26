@@ -3,6 +3,7 @@ import PostalAddress, {
   PostalAddressError,
 } from 'i18n-postal-address'
 import type { PostalAddressType } from 'i18n-postal-address'
+import { exampleParams, examples } from './examples'
 import { fieldNames, fields } from './fields'
 import { toSearch } from './url-state'
 import type { FieldName } from './fields'
@@ -226,4 +227,19 @@ document.querySelector('#reset')!.addEventListener('click', () => {
   start(new URLSearchParams())
 })
 
-start(new URLSearchParams(location.search))
+const exampleList = document.querySelector<HTMLDivElement>('.examples')!
+for (const example of examples) {
+  const button = document.createElement('button')
+  button.type = 'button'
+  button.textContent = example.label
+  button.addEventListener('click', () => {
+    form.reset()
+    const params = exampleParams(example)
+    history.replaceState(null, '', `?${params}`)
+    start(params)
+  })
+  exampleList.append(button)
+}
+
+const linkParams = new URLSearchParams(location.search)
+start(linkParams.size ? linkParams : exampleParams(examples[0]))

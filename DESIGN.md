@@ -120,7 +120,7 @@ Use native elements. Style them; do not rebuild them.
 
 - Use ES modules and browser APIs that every current browser supports.
 - `index.html` holds the static markup. `src/style.css` holds the styles. `src/main.ts` wires the page. Data and helpers live in their own modules: `fields.ts`, `examples.ts`, `snippet.ts`, `url-state.ts`, `element.ts`, `region-name.ts`.
-- Give each module 1 purpose and name it after that purpose. Do not create catch-all modules such as `utils.ts` or `helpers.ts`.
+- Give each module 1 purpose and name it after that purpose. Do not create catch-all modules such as `utils.ts` or `helpers.ts`: they collect imports from everywhere and lead to import cycles. Imports flow one way, from `main.ts` to the modules, and no module imports `main.ts`.
 - Keep the field list and labels in one data module, so markup and logic read from the same source.
 - No CSS framework. No CSS-in-JS. Class names describe the role (`.result`, `.field`), not the look.
 - Use `interface` for object shapes. Use `type` only where an interface cannot express it, such as a union.

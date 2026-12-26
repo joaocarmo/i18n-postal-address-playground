@@ -197,6 +197,23 @@ button.primary {
   margin-top: 0.5rem;
 }
 
+.developer {
+  margin-top: 1.5rem;
+}
+
+.developer summary {
+  cursor: pointer;
+}
+
+.developer pre {
+  overflow-x: auto;
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
 .page-footer {
   display: flex;
   flex-wrap: wrap;

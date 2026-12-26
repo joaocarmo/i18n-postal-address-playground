@@ -5,6 +5,7 @@ import PostalAddress, {
 import type { PostalAddressType } from 'i18n-postal-address'
 import { exampleParams, examples } from './examples'
 import { fieldNames, fields } from './fields'
+import { snippet } from './snippet'
 import { toSearch } from './url-state'
 import type { FieldName } from './fields'
 import './style.css'
@@ -18,6 +19,8 @@ const layoutGroup = document.querySelector<HTMLFieldSetElement>('#layout')!
 const scriptGroup = document.querySelector<HTMLFieldSetElement>('#script')!
 const result = document.querySelector<HTMLOutputElement>('#result')!
 const status = document.querySelector<HTMLParagraphElement>('#status')!
+const snippetCode = document.querySelector<HTMLElement>('#snippet')!
+const linesCode = document.querySelector<HTMLElement>('#lines')!
 
 document.querySelector('#version')!.textContent = `v${__LIB_VERSION__}`
 
@@ -144,6 +147,11 @@ const render = () => {
     syncFields(postalAddress, settings, data.has('showAll'))
     const text = postalAddress.toString()
     addressText = text
+    snippetCode.textContent = snippet(
+      { ...address, countryAlpha2: settings.country },
+      settings,
+    )
+    linesCode.textContent = JSON.stringify(postalAddress.toArray(), null, 2)
     result.classList.remove('error')
     result.replaceChildren()
     if (text) {
@@ -156,6 +164,8 @@ const render = () => {
   } catch (error) {
     if (!(error instanceof PostalAddressError)) throw error
     addressText = ''
+    snippetCode.textContent = ''
+    linesCode.textContent = ''
     result.classList.add('error')
     result.textContent = error.message
   }

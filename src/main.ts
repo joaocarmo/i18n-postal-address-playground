@@ -153,19 +153,14 @@ const render = () => {
     )
     linesCode.textContent = JSON.stringify(postalAddress.toArray(), null, 2)
     result.classList.remove('error')
-    result.replaceChildren()
-    if (text) {
-      const block = document.createElement('address')
-      block.textContent = text
-      result.append(block)
-    } else {
-      result.textContent = 'Fill in the fields to see the address.'
-    }
+    result.classList.toggle('empty', !text)
+    result.textContent = text || 'Fill in the fields to see the address.'
   } catch (error: unknown) {
     if (!(error instanceof PostalAddressError)) throw error
     addressText = ''
     snippetCode.textContent = ''
     linesCode.textContent = ''
+    result.classList.remove('empty')
     result.classList.add('error')
     result.textContent = error.message
   }

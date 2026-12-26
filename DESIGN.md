@@ -77,7 +77,7 @@ Use native elements. Style them; do not rebuild them.
 - **Address field:** a `<label>` linked to its `<input>` with `for` and `id`, plus the matching `autocomplete` token. Labels use plain words ("Postal code", not `postalCode`).
 - **Show all fields:** a checkbox that reveals fields the country's format does not use.
 - **Options:** radio groups for layout (Personal, Business) and script (Local, Latin). Show each group only for countries where it changes the output. Transforms is a checkbox.
-- **Result:** an `<output>` element that contains the address in an `<address>` block, styled like a label on `--surface`.
+- **Result:** an `<output>` element that holds the address as text with `white-space: pre-wrap`, styled like a label on `--surface`.
 - **Buttons:** `<button type="button">`. Copy is the primary button (`--accent` background, `--bg` text). Share link and Reset are secondary (border only).
 - **Developer section:** a `<details>` element, closed by default. It holds the `toArray()` JSON and a code snippet that reproduces the current result.
 - **Examples:** a row of small secondary buttons, one per sample country (US, PT, JP, KR, NO business).

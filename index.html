@@ -4,17 +4,95 @@
     <meta charset="utf-8" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="A playground to test the functionality of the i18n-postal-address library."
+      content="Format a postal address for any country, and try the i18n-postal-address library."
     />
     <link rel="apple-touch-icon" href="/logo256.png" />
     <title>i18n-postal-address playground</title>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this playground.</noscript>
-    <div id="root"></div>
-    <script type="module" src="/src/index.tsx"></script>
+    <header class="page-header">
+      <h1>Postal address formatter</h1>
+      <p>
+        Fill in an address and pick the destination country. The page formats it
+        the way that country's post expects. Everything runs in your browser.
+        Nothing is sent anywhere.
+      </p>
+      <p class="muted">
+        Built with
+        <a href="https://github.com/joaocarmo/i18n-postal-address"
+          >i18n-postal-address</a
+        >
+        <code id="version"></code>
+      </p>
+    </header>
+
+    <main class="page-main">
+      <form id="address-form" class="address-form" autocomplete="on">
+        <h2>Address</h2>
+
+        <div class="field">
+          <label for="field-countryAlpha2">Destination country</label>
+          <select
+            id="field-countryAlpha2"
+            name="countryAlpha2"
+            autocomplete="country"
+          ></select>
+        </div>
+
+        <fieldset id="layout" class="choice" hidden disabled>
+          <legend>Layout</legend>
+          <label
+            ><input type="radio" name="type" value="personal" checked />
+            Personal</label
+          >
+          <label
+            ><input type="radio" name="type" value="business" /> Business</label
+          >
+        </fieldset>
+
+        <fieldset id="script" class="choice" hidden disabled>
+          <legend>Script the address is written in</legend>
+          <label
+            ><input type="radio" name="script" value="local" checked />
+            Local</label
+          >
+          <label
+            ><input type="radio" name="script" value="latin" /> Latin</label
+          >
+        </fieldset>
+
+        <div id="fields"></div>
+
+        <div class="checks">
+          <label
+            ><input type="checkbox" name="showAll" /> Show all fields</label
+          >
+          <label
+            ><input type="checkbox" name="transforms" checked /> Apply the
+            country's capitalisation rules</label
+          >
+        </div>
+      </form>
+
+      <section class="result" aria-labelledby="result-heading">
+        <h2 id="result-heading">Result</h2>
+        <output id="result" form="address-form" aria-live="polite"></output>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <a href="https://github.com/joaocarmo/i18n-postal-address-playground"
+        >Source on GitHub</a
+      >
+      <a href="https://www.npmjs.com/package/i18n-postal-address"
+        >Library on npm</a
+      >
+      <a href="https://joaocarmo.com">Made by @joaocarmo</a>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -1,0 +1,162 @@
+import PostalAddress, {
+  addressFormats,
+  PostalAddressError,
+} from 'i18n-postal-address'
+import type { PostalAddressType } from 'i18n-postal-address'
+import { fieldNames, fields } from './fields'
+import type { FieldName } from './fields'
+import './style.css'
+
+const form = document.querySelector<HTMLFormElement>('#address-form')!
+const countrySelect = form.elements.namedItem(
+  'countryAlpha2',
+) as HTMLSelectElement
+const fieldList = document.querySelector<HTMLDivElement>('#fields')!
+const layoutGroup = document.querySelector<HTMLFieldSetElement>('#layout')!
+const scriptGroup = document.querySelector<HTMLFieldSetElement>('#script')!
+const result = document.querySelector<HTMLOutputElement>('#result')!
+
+document.querySelector('#version')!.textContent = `v${__LIB_VERSION__}`
+
+const regionName = (names: Intl.DisplayNames, code: string) => {
+  try {
+    return names.of(code) ?? code
+  } catch {
+    return code
+  }
+}
+
+const localNames = new Intl.DisplayNames(navigator.languages, {
+  type: 'region',
+})
+// Mail crossing borders carries the country line in English or French.
+const englishNames = new Intl.DisplayNames(['en'], { type: 'region' })
+
+const countries = Object.keys(addressFormats)
+  .map((code) => ({ code, name: regionName(localNames, code) }))
+  .sort((a, b) => a.name.localeCompare(b.name))
+countrySelect.append(...countries.map((c) => new Option(c.name, c.code)))
+
+const rows = new Map(
+  fieldNames.map((name) => {
+    const { label, autocomplete } = fields[name]
+    const row = document.createElement('div')
+    row.className = 'field'
+    const labelElement = document.createElement('label')
+    labelElement.htmlFor = `field-${name}`
+    labelElement.textContent = label
+    const input = document.createElement('input')
+    input.id = `field-${name}`
+    input.name = name
+    input.type = 'text'
+    input.setAttribute('autocomplete', autocomplete)
+    row.append(labelElement, input)
+    return [name, row]
+  }),
+)
+fieldList.append(...rows.values())
+
+const setChoice = (name: string, value: string) => {
+  const input = form.querySelector<HTMLInputElement>(
+    `input[name="${name}"][value="${value}"]`,
+  )
+  if (input) input.checked = true
+}
+
+const toggleGroup = (group: HTMLFieldSetElement, show: boolean) => {
+  group.hidden = !show
+  // A disabled fieldset keeps its value out of the form data.
+  group.disabled = !show
+}
+
+const syncCountryOptions = () => {
+  const entry = addressFormats[countrySelect.value]
+  toggleGroup(layoutGroup, Boolean(entry?.business))
+  toggleGroup(scriptGroup, Boolean(entry?.local && entry?.latin))
+  setChoice('script', entry?.default ?? 'local')
+}
+
+const onCountryChange = () => {
+  syncCountryOptions()
+  const countryInput = form.elements.namedItem('country') as HTMLInputElement
+  countryInput.value = regionName(englishNames, countrySelect.value)
+}
+
+const readSettings = (data: FormData) => ({
+  country: String(data.get('countryAlpha2')),
+  type: (data.get('type') ?? undefined) as
+    PostalAddressType.FormatTypes | undefined,
+  script: (data.get('script') ?? undefined) as
+    PostalAddressType.FormatScripts | undefined,
+  useTransforms: data.has('transforms'),
+})
+
+let lastLayout = ''
+
+// Shows the fields the format reads, in the order it prints them.
+const syncFields = (
+  postalAddress: PostalAddress,
+  settings: ReturnType<typeof readSettings>,
+  showAll: boolean,
+) => {
+  const layout = JSON.stringify({ ...settings, useTransforms: 0, showAll })
+  // Moving a focused input drops its focus, so reorder only on a layout change.
+  if (layout === lastLayout) return
+  lastLayout = layout
+
+  const format = postalAddress.getFormat(settings) ?? []
+  const used = new Set(
+    format
+      .flat()
+      .map((part) => (typeof part === 'string' ? part : part.attribute)),
+  )
+  const ordered = [...used].filter((name) => rows.has(name as FieldName))
+  for (const name of ordered) fieldList.append(rows.get(name as FieldName)!)
+  for (const [name, row] of rows) {
+    if (!used.has(name)) fieldList.append(row)
+    row.hidden = !showAll && !used.has(name)
+  }
+}
+
+const render = () => {
+  const data = new FormData(form)
+  const settings = readSettings(data)
+  const address = Object.fromEntries(
+    fieldNames.map((name) => [name, String(data.get(name) ?? '')]),
+  )
+  const postalAddress = new PostalAddress({
+    formats: addressFormats,
+    defaultFormat: 'US',
+  })
+
+  try {
+    postalAddress
+      .fromObject({ ...address, countryAlpha2: settings.country })
+      .setFormat(settings)
+    syncFields(postalAddress, settings, data.has('showAll'))
+    const text = postalAddress.toString()
+    result.classList.remove('error')
+    result.replaceChildren()
+    if (text) {
+      const block = document.createElement('address')
+      block.textContent = text
+      result.append(block)
+    } else {
+      result.textContent = 'Fill in the fields to see the address.'
+    }
+  } catch (error) {
+    if (!(error instanceof PostalAddressError)) throw error
+    result.classList.add('error')
+    result.textContent = error.message
+  }
+}
+
+form.addEventListener('submit', (event) => event.preventDefault())
+form.addEventListener('input', (event) => {
+  if (event.target === countrySelect) onCountryChange()
+  render()
+})
+
+countrySelect.value = 'US'
+syncCountryOptions()
+render()

@@ -1,18 +1,21 @@
 :root {
-  --chassis: #8e9bc6;
-  --plate: #dce1ee;
-  --bar: #b9c3e2;
-  --field: #ffffff;
-  --ink: #1d2030;
-  --ink-soft: #414c86;
-  --edge: #46518a;
-  --edge-light: #f4f6fb;
-  --carbon: #1d2030;
+  color-scheme: light dark;
+
+  /* Each token is light-dark(<light theme>, <dark theme>). */
+  --chassis: light-dark(#8e9bc6, #2a2f45);
+  --plate: light-dark(#dce1ee, #363c57);
+  --bar: light-dark(#b9c3e2, #444b6b);
+  --field: light-dark(#ffffff, #1b1e2c);
+  --ink: light-dark(#1d2030, #e6e9f5);
+  --ink-soft: light-dark(#414c86, #b4c0ea);
+  --edge: light-dark(#46518a, #8792c4);
+  --edge-light: light-dark(#f4f6fb, #5a6288);
+  --carbon: light-dark(#1d2030, #12141d);
   --on-carbon: #b4c6ee;
   --gold: #f0b23e;
-  --error: #a3121f;
-
-  color-scheme: light;
+  --on-gold: #1d2030;
+  --focus: light-dark(#1d2030, #f0b23e);
+  --error: light-dark(#a3121f, #ff9aa0);
 }
 
 *,
@@ -70,7 +73,7 @@ pre {
 }
 
 :focus-visible {
-  outline: 3px solid var(--carbon);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -230,7 +233,7 @@ select {
 
 input[type='radio'],
 input[type='checkbox'] {
-  accent-color: var(--carbon);
+  accent-color: var(--focus);
 }
 
 .checks {
@@ -269,7 +272,7 @@ input[type='checkbox'] {
 button {
   min-height: 2.75rem;
   padding: 0.5rem 1rem;
-  border: 1px solid var(--carbon);
+  border: 1px solid var(--edge);
   border-radius: 2px;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.25),
@@ -294,7 +297,7 @@ button.primary {
     inset 0 1px 0 rgb(255 255 255 / 0.5),
     0 2px 0 var(--carbon);
   background: var(--gold);
-  color: var(--ink);
+  color: var(--on-gold);
 }
 
 #status {

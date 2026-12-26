@@ -10,19 +10,29 @@ import { toSearch } from './url-state'
 import type { FieldName } from './fields'
 import './style.css'
 
-const form = document.querySelector<HTMLFormElement>('#address-form')!
-const countrySelect = form.elements.namedItem(
-  'countryAlpha2',
-) as HTMLSelectElement
-const fieldList = document.querySelector<HTMLDivElement>('#fields')!
-const layoutGroup = document.querySelector<HTMLFieldSetElement>('#layout')!
-const scriptGroup = document.querySelector<HTMLFieldSetElement>('#script')!
-const result = document.querySelector<HTMLOutputElement>('#result')!
-const status = document.querySelector<HTMLParagraphElement>('#status')!
-const snippetCode = document.querySelector<HTMLElement>('#snippet')!
-const linesCode = document.querySelector<HTMLElement>('#lines')!
+/** Returns the element for the selector, and throws when the markup lacks it. */
+const element = <T extends Element>(
+  selector: string,
+  type: { new (): T; prototype: T },
+): T => {
+  const found = document.querySelector(selector)
+  if (!(found instanceof type)) {
+    throw new Error(`Expected ${type.name} at ${selector}`)
+  }
+  return found
+}
 
-document.querySelector('#version')!.textContent = `v${__LIB_VERSION__}`
+const form = element('#address-form', HTMLFormElement)
+const countrySelect = element('#field-countryAlpha2', HTMLSelectElement)
+const fieldList = element('#fields', HTMLDivElement)
+const layoutGroup = element('#layout', HTMLFieldSetElement)
+const scriptGroup = element('#script', HTMLFieldSetElement)
+const result = element('#result', HTMLOutputElement)
+const status = element('#status', HTMLParagraphElement)
+const snippetCode = element('#snippet', HTMLElement)
+const linesCode = element('#lines', HTMLElement)
+
+element('#version', HTMLElement).textContent = `v${__LIB_VERSION__}`
 
 const regionName = (names: Intl.DisplayNames, code: string) => {
   try {
@@ -87,8 +97,10 @@ const setDefaultScript = () =>
 const onCountryChange = () => {
   syncCountryOptions()
   setDefaultScript()
-  const countryInput = form.elements.namedItem('country') as HTMLInputElement
-  countryInput.value = regionName(englishNames, countrySelect.value)
+  element('#field-country', HTMLInputElement).value = regionName(
+    englishNames,
+    countrySelect.value,
+  )
 }
 
 const readSettings = (data: FormData) => ({
@@ -119,8 +131,10 @@ const syncFields = (
       .flat()
       .map((part) => (typeof part === 'string' ? part : part.attribute)),
   )
-  const ordered = [...used].filter((name) => rows.has(name as FieldName))
-  for (const name of ordered) fieldList.append(rows.get(name as FieldName)!)
+  for (const name of used) {
+    const row = rows.get(name as FieldName)
+    if (row) fieldList.append(row)
+  }
   for (const [name, row] of rows) {
     if (!used.has(name)) fieldList.append(row)
     row.hidden = !showAll && !used.has(name)
@@ -219,20 +233,20 @@ const start = (params: URLSearchParams) => {
   render()
 }
 
-document.querySelector('#copy')!.addEventListener('click', () => {
+element('#copy', HTMLButtonElement).addEventListener('click', () => {
   if (addressText) copy(addressText, 'Copied')
   else notify('There is no address to copy yet.')
 })
-document
-  .querySelector('#share')!
-  .addEventListener('click', () => copy(location.href, 'Link copied'))
-document.querySelector('#reset')!.addEventListener('click', () => {
+element('#share', HTMLButtonElement).addEventListener('click', () =>
+  copy(location.href, 'Link copied'),
+)
+element('#reset', HTMLButtonElement).addEventListener('click', () => {
   form.reset()
   history.replaceState(null, '', location.pathname)
   start(new URLSearchParams())
 })
 
-const exampleList = document.querySelector<HTMLDivElement>('.examples')!
+const exampleList = element('.examples', HTMLFieldSetElement)
 for (const example of examples) {
   const button = document.createElement('button')
   button.type = 'button'

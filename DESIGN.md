@@ -25,7 +25,7 @@ A visitor who only wants a formatted address must reach a result without reading
 
 The page has 1 column on narrow screens and 2 columns from `48rem` wide.
 
-1. **Header:** page title, a short description that says nothing is sent, library version.
+1. **Header:** page title, a short description that says nothing is sent, library version, theme choice.
 2. **Form column:** examples, country, layout and script choices, address fields, then the "Show all fields" and transforms checkboxes.
 3. **Result column:** formatted address, actions (Copy, Share link, Reset), status line, then the developer section. On narrow screens it follows the form.
 4. **Use cases:** a short list below both columns, still inside `<main>`.
@@ -39,7 +39,7 @@ The page looks like the faceplate of a Y2K games console: cool metal panels, dar
 
 ### Colour
 
-Use CSS custom properties on `:root`. Set each colour that changes between themes with `light-dark()`, and declare `color-scheme: light dark`, so the page follows the system theme and native controls match it. Use no other colours.
+Use CSS custom properties on `:root`. Set each colour that changes between themes with `light-dark()`, and declare `color-scheme: light dark`, so native controls match the theme. The page follows the system theme until the user picks one. Use no other colours.
 
 In the dark theme the chassis turns smoked indigo. The bars stay carbon, the keys stay gold, and gold takes over the focus ring.
 
@@ -55,6 +55,7 @@ In the dark theme the chassis turns smoked indigo. The bars stay carbon, the key
 | `--edge-light` | `#f4f6fb` | `#5a6288` | The light upper edge of plates                           |
 | `--carbon`     | `#1d2030` | `#12141d` | Header and footer bars, secondary keys                   |
 | `--on-carbon`  | `#b4c6ee` | `#b4c6ee` | Text on `--carbon`                                       |
+| `--on-key`     | `#ffffff` | `#ffffff` | The title and the text on secondary keys                 |
 | `--gold`       | `#f0b23e` | `#f0b23e` | The primary key and links on `--carbon`                  |
 | `--on-gold`    | `#1d2030` | `#1d2030` | Text on `--gold`                                         |
 | `--focus`      | `#1d2030` | `#f0b23e` | Focus ring and the checked state of radios and boxes     |
@@ -65,7 +66,7 @@ Warm colour marks action only: the primary key, the links on the bars and, in th
 ### Typography
 
 - Body: `Arial, Helvetica, sans-serif`, `1rem`, line height `1.5`.
-- Title: `Arial Black`, white, with a hard `3px` offset shadow in `--edge`.
+- Title: `Arial Black` in `--on-key`, with a hard `3px` offset shadow in `--edge`.
 - Section headings and button text: bold, uppercase, `0.875rem`, letter spacing `0.05em`. Labels and legends are bold.
 - Code and the formatted address: `ui-monospace, monospace`.
 - Headings: 2 levels only on the page (`h1` for the title, `h2` for sections).
@@ -95,7 +96,8 @@ Use native elements. Style them; do not rebuild them.
 - **Show all fields:** a checkbox that reveals fields the country's format does not use. Hidden fields keep their values, because the library fills some attributes from related ones, such as `si` from `city`.
 - **Options:** radio groups for layout (Personal, Business) and script (Local, Latin), each in a `<fieldset>` with a `<legend>`. Show each group only for countries where it changes the output. A hidden group does not change the result. Choosing a country selects its default script. Transforms is a checkbox.
 - **Result:** an `<output>` element that holds the address as text with `white-space: pre-wrap`, on `--field`, inset into its plate.
-- **Buttons:** `<button type="button">`, at least `2.75rem` tall. Copy is the primary key (`--gold` background, `--ink` text). Share link and Reset are secondary keys (`--carbon` background, white text, `--edge` border). Example buttons may be `2rem` tall.
+- **Buttons:** `<button type="button">`, at least `2.75rem` tall. Copy is the primary key (`--gold` background, `--on-gold` text). Share link and Reset are secondary keys (`--carbon` background, `--on-key` text, `--edge` border). Example buttons may be `2rem` tall.
+- **Theme:** a `<fieldset>` with the legend "Theme" and 3 radios (System, Light, Dark) in the header, outside the address form, so the choice stays out of the URL.
 - **Developer section:** a `<details>` element, closed by default. It holds the `toArray()` JSON and a code snippet that reproduces the current result.
 - **Examples:** a `<fieldset>` with the legend "Load an example" and a row of small secondary buttons, one per sample (US, PT, JP, KR, NO business). Each button is named after its country. The sample people and companies are made up.
 
@@ -106,6 +108,7 @@ Use native elements. Style them; do not rebuild them.
 - Copy puts the plain-text result on the clipboard and shows "Copied" for 2 seconds. When copying fails, the status line asks the user to copy the text by hand.
 - Share link copies the current URL the same way.
 - Reset clears the form and the query string. It loads no example.
+- The theme choice (System, Light, Dark) applies at once and is remembered in the browser. System is the default. Reset leaves it as it is.
 - When the library rejects the input, show its message in the result area in `--error`. The rest of the page keeps working.
 - Without JavaScript, the page shows a message that it needs JavaScript.
 

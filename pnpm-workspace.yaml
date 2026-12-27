@@ -1,2 +1,7 @@
+# 1 day, in minutes. Dependabot waits 7 days, but security updates skip its cooldown.
+minimumReleaseAge: 1440
+# Rejects a version published with weaker proof of origin than an earlier one.
+trustPolicy: no-downgrade
+# The same maintainer publishes this library, and the page should show its latest release.
 minimumReleaseAgeExclude:
-  - i18n-postal-address@2.0.0
+  - i18n-postal-address

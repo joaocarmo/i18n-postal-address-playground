@@ -144,6 +144,8 @@ pre {
 }
 
 .theme input {
+  /* The header stays dark in both themes, so its controls use dark styling. */
+  color-scheme: dark;
   accent-color: var(--gold);
 }
 

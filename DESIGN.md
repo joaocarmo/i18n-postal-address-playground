@@ -97,17 +97,17 @@ Use native elements. Style them; do not rebuild them.
 - **Options:** radio groups for layout (Personal, Business) and script (Local, Latin), each in a `<fieldset>` with a `<legend>`. Show each group only for countries where it changes the output. A hidden group does not change the result. Choosing a country selects its default script. Transforms is a checkbox.
 - **Result:** an `<output>` element that holds the address as text with `white-space: pre-wrap`, on `--field`, inset into its plate.
 - **Buttons:** `<button type="button">`, at least `2.75rem` tall. Copy is the primary key (`--gold` background, `--on-gold` text). Share link and Reset are secondary keys (`--carbon` background, `--on-key` text, `--edge` border). Example buttons may be `2rem` tall.
-- **Theme:** a `<fieldset>` with the legend "Theme" and 3 radios (System, Light, Dark) in the header, outside the address form, so the choice stays out of the URL.
+- **Theme:** a `<fieldset>` with the legend "Theme" and 3 radios (System, Light, Dark) in the header, outside the address form, so the choice stays out of the URL. The radios use dark styling, because the header stays dark in both themes.
 - **Developer section:** a `<details>` element, closed by default. It holds the `toArray()` JSON and a code snippet that reproduces the current result.
 - **Examples:** a `<fieldset>` with the legend "Load an example" and a row of small secondary buttons, one per sample (JP, NO business, PT, KR, US). Each button is named after its country, and the buttons are sorted by name. The sample people and companies are made up.
 
 ## Behaviour
 
 - On every change: format the address, then update the result and the URL. The URL holds only non-empty values. Typing adds no entries to the browser history.
-- On load: fill the form from the query string. With no query string, load the US example and leave the URL as it is. A country with no format in the link falls back to US.
+- On load: fill the form from the query string. With no query string, load the US example and leave the URL as it is. A country with no format in the link falls back to US, and the status line says so.
 - Copy puts the plain-text result on the clipboard and shows "Copied" for 2 seconds. When copying fails, the status line asks the user to copy the text by hand.
 - Share link copies the current URL the same way.
-- Reset clears the form and the query string. It loads no example.
+- Reset clears the form and the query string. It loads no example. It sets the country to US and fills in its printed name.
 - The theme choice (System, Light, Dark) applies at once and is remembered in the browser. System is the default. Reset leaves it as it is.
 - When the library rejects the input, show its message in the result area in `--error`. The rest of the page keeps working.
 - Without JavaScript, the page shows a message that it needs JavaScript.

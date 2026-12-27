@@ -73,13 +73,17 @@ const syncCountryOptions = () => {
 const setDefaultScript = () =>
   setChoice('script', addressFormats[countrySelect.value]?.default ?? 'local')
 
-const onCountryChange = () => {
-  syncCountryOptions()
-  setDefaultScript()
+const setCountryName = () => {
   element('#field-country', HTMLInputElement).value = regionName(
     englishNames,
     countrySelect.value,
   )
+}
+
+const onCountryChange = () => {
+  syncCountryOptions()
+  setDefaultScript()
+  setCountryName()
 }
 
 const textValue = (data: FormData, name: string) => {
@@ -192,7 +196,13 @@ const copy = async (text: string, done: string) => {
 const start = (params: URLSearchParams) => {
   if (params.size) applySearch(form, params)
   // An unknown country in the link leaves the select empty.
+  if (params.size && !countrySelect.value) {
+    notify(
+      'The link has a country this page does not know. It shows the United States.',
+    )
+  }
   if (!params.size || !countrySelect.value) countrySelect.value = 'US'
+  if (!params.size) setCountryName()
   if (!params.has('script')) setDefaultScript()
   syncCountryOptions()
   render()

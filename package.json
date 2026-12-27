@@ -30,7 +30,7 @@
     "*.{css,html,json,md,yml,yaml}": "oxfmt"
   },
   "dependencies": {
-    "i18n-postal-address": "2.0.0"
+    "i18n-postal-address": "2.0.1"
   },
   "devDependencies": {
     "husky": "^9.1.7",

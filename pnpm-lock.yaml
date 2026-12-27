@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       i18n-postal-address:
-        specifier: 2.0.0
-        version: 2.0.0
+        specifier: 2.0.1
+        version: 2.0.1
     devDependencies:
       husky:
         specifier: ^9.1.7
@@ -615,8 +615,8 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
-  i18n-postal-address@2.0.0:
-    resolution: {integrity: sha512-LQaC0A8Bdw5hYxC9s3tekxBy1QKWWfUfLP7JPGQ1pCbsDe07TD6ABkSom2TpLYl6nsxjhREkUggEDThMPhCXiQ==}
+  i18n-postal-address@2.0.1:
+    resolution: {integrity: sha512-w5yIJ1Ztjz98DEgfixqcwNIJgydTIPmGa/2GzcP2XiF7Bc5deontcNYni9n9Sg8TNksqZ8epxmEVcnTxtj6FLQ==}
     engines: {node: '>=22'}
 
   lint-staged@17.7.1:
@@ -882,7 +882,7 @@ snapshots:
 
   husky@9.1.7: {}
 
-  i18n-postal-address@2.0.0: {}
+  i18n-postal-address@2.0.1: {}
 
   lint-staged@17.7.1:
     dependencies:
